@@ -1,0 +1,361 @@
+
+*{box-sizing:border-box}
+body{margin:0;background:#e7e3d9;color:#26221c;font-family:"Songti TC","Songti SC","Noto Serif CJK TC",serif}
+header{display:flex;align-items:center}
+header{border-bottom:1px solid #c7c2b6;justify-content:space-between;flex-wrap:wrap}
+strong{font-size:24px;letter-spacing:.15em}
+button,a{color:inherit;font:inherit}
+button{background:none;border:none;cursor:pointer;padding:5px}
+button[aria-pressed=true]{color:#902f1d;box-shadow:0 2px}
+main{max-width:1420px;margin:2.5vw auto;display:flex;flex-flow:row-reverse wrap;align-items:start;padding:0 2vw}
+article{width:50%;container-type:inline-size}
+section{background:#fffdf4;padding:5cqw 5cqw 6cqw;box-shadow:0 2px 6px #3e342126}
+.leaf{border:.48cqw solid;border-inline-width:.68cqw}
+/* 十欄等寬，界線不佔字位。 */
+.leaf{display:grid;grid-template-columns:repeat(10,1fr);direction:rtl;height:126cqw}
+.col{position:relative;min-width:0;font-family:"Kaiti TC","Kaiti SC",KaiTi,"Noto Serif CJK TC",HanaB,HanaA,serif}
+
+.col+.col::after{content:"";position:absolute;inset:0 0 0 auto;border-right:.18cqw solid #42372940;pointer-events:none}
+main.no-rules .col+.col::after{content:none}
+.col{display:grid;grid-template-rows:repeat(var(--rows),minmax(0,1fr));grid-template-columns:repeat(2,1fr);direction:rtl;min-height:0}
+.col b,.col i{display:grid;place-items:center;font-weight:normal;font-style:normal;line-height:1;direction:ltr;min-height:0;min-width:0}
+.col b{grid-column:1/3;grid-row:span 2;position:relative;--original-head:var(--regular-head);font-size:calc(var(--head-scale) * min(var(--original-head),var(--page-mean,var(--original-head))))}
+/* 割注每字一格，按格高缩字号，保留原来的割注行界。 */
+/* 每半叶以原字号的算术平均值封顶，保留原来偏小的字及每栏活动框。 */
+.leaf{--note-leading:1.5;--head-scale:.9;--head-limit:7.6cqw;
+ --regular-limit:7.9cqw;--regular-height:216cqw;--circle-limit:7cqw;--circle-height:192cqw;
+ --head-scale-height:calc(125.04cqw * .95)}
+.col{--regular-head:min(var(--regular-limit),var(--regular-height) / var(--rows));
+ --circle-head:min(var(--circle-limit),var(--circle-height) / var(--rows));
+ --head-step:calc(var(--head-scale-height) / var(--rows))}
+main:not(.legacy) .leaf{--head-limit:6.65cqw}
+.col i{font-size:min(4.05cqw,calc(125.04cqw / var(--rows) / var(--note-leading)))}
+.guides .col{background:linear-gradient(to left,transparent 49%,#9b332250 49% 51%,transparent 51%),linear-gradient(to top,#9b332250 1px,transparent 1px) 0 0/100% calc(100% / var(--rows))}
+img{display:block;width:100%;height:auto}
+footer{text-align:center;font-size:14px;padding:1em;color:#625b50}
+[hidden]{display:none}
+/* 上排印、下书影。各占长卷版框高度的一半，页脚与顶部等高。 */
+main.compare:not(.scroll){margin:0 auto;max-width:none;padding:0;display:grid;place-items:center;min-height:var(--room)}
+main.compare article{padding-top:37px;width:min(96vw,calc((var(--room) - 84px) * 89 / 252));overflow:clip}
+main.compare footer{line-height:21px;padding:8px 0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:clamp(11px,4cqw,14px)}
+.frame{display:contents}
+main.compare .frame{display:block;container-type:inline-size;width:112.35955056%}
+main.compare section{overflow:clip;padding:0}
+main.compare section+section{margin-top:10px}
+main.compare :is(.leaf,.cover,.facsimile){width:89cqw;margin:0}
+@media(max-width:800px){main{display:block}article{width:100%}header{font-size:14px}}
+@media print{header,footer,img{display:none}section{box-shadow:none}article{width:100%;break-after:page}main{display:block}}
+
+.col b:has(.circle){--original-head:var(--circle-head);align-items:end}
+.circle{position:absolute;top:0;left:50%;transform:translateX(-50%);font-size:1.8cqw;line-height:1}
+header{position:sticky;top:0;background:#e7e3d9;z-index:2}
+article{scroll-margin-top:7rem}
+@font-face{font-family:HanaB;src:url("字体/HanaMinB.woff2") format("woff2")}
+@font-face{font-family:HanaA;src:url("字体/HanaMinA.woff2") format("woff2")}
+@media(max-width:800px){nav{gap:.35em;flex-wrap:wrap}header{gap:.3em}}
+header>div{display:flex;gap:.6em;align-items:center}
+select{font:inherit;color:inherit;background:transparent;padding:.25em;border:1px solid #b8b2a5;border-radius:3px}
+button:disabled{opacity:.38;cursor:default}
+article:only-child{margin:auto}
+article[aria-current] footer{color:#902f1d}
+@media(min-width:801px){
+ main.compare article.alone{display:block;max-width:690px;container-type:inline-size}
+}
+@media(max-width:800px){
+ header{padding:8px 2vw;justify-content:center}
+ header>div,nav{justify-content:center;gap:.25em;flex-wrap:wrap}
+ strong{font-size:19px}
+ button{padding:4px}
+}
+
+.col>.tail-circle{position:static;transform:none;grid-column:1/3;grid-row:-2/-1;place-self:center}
+
+/* 正文内高 126 − 2 × .48 = 125.04cqw，按本栏声明的格数分配。 */
+.col.active{--unit:calc(125.04cqw / var(--rows))}
+.col.active b{--original-head:min(var(--head-limit),var(--head-step) * var(--big))}
+.col.active i{font-size:min(4.05cqw,calc(var(--unit) * var(--small) / var(--note-leading)))}
+.col.active>.circle{position:static;transform:none;grid-column:1/3;place-self:stretch;display:grid;place-items:center;min-height:0;font-size:0}
+.col.active>.circle::after{content:"";box-sizing:border-box;width:1.28cqw;height:1.28cqw;border:.135cqw solid;border-radius:50%}
+.guides .col.active{background:none}
+.guides .active>b,.guides .active>i,.guides .active>.circle{outline:1px solid #9b332244;outline-offset:-.5px}
+.guides .active>b{background:#b667301a}
+.guides .active>.circle{background:#ae301f44}
+
+/* 思源黑體優先，缺字依次查遍黑體 P1、P2。 */
+@font-face{font-family:SourceHanSansSC;src:url("https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Regular.otf") format("opentype"),url("字体/SourceHanSansSC-Regular.otf") format("opentype");font-display:block}
+@font-face{font-family:PlangothicP1;src:url("字体/PlangothicP1-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:PlangothicP2;src:url("字体/PlangothicP2-Regular.ttf") format("truetype");font-display:block}
+main:not(.legacy) .col{font-family:SourceHanSansSC,PlangothicP1,PlangothicP2,sans-serif;font-synthesis:none}
+main:not(.legacy) .encoded-trace>svg{display:none}
+main:not(.legacy) .encoded-trace>span{opacity:1!important}
+
+/* 文津宋體按原版分冊依次取字。 */
+@font-face{font-family:WenJinP0;src:url("https://raw.githubusercontent.com/takushun-wu/WenJinMincho/51aaadf925717c89069e7f3b4f0a69ca9e80e5a6/ttf/WenJinMinchoP0-Regular.ttf") format("truetype"),url("字体/WenJinMinchoP0-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:WenJinP2;src:url("https://raw.githubusercontent.com/takushun-wu/WenJinMincho/51aaadf925717c89069e7f3b4f0a69ca9e80e5a6/ttf/WenJinMinchoP2-Regular.ttf") format("truetype"),url("字体/WenJinMinchoP2-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:WenJinP3;src:url("https://raw.githubusercontent.com/takushun-wu/WenJinMincho/51aaadf925717c89069e7f3b4f0a69ca9e80e5a6/ttf/WenJinMinchoP3-Regular.ttf") format("truetype"),url("字体/WenJinMinchoP3-Regular.ttf") format("truetype");font-display:block}
+main.song .col{font-family:WenJinP0,WenJinP2,WenJinP3,serif}
+
+/* 长卷按阅读顺序向左延伸，半叶只在视口附近装入。 */
+nav label{cursor:pointer;white-space:nowrap}
+main.scroll{display:flex;direction:rtl;flex-flow:row nowrap;align-items:center;max-width:none;width:96.8%;margin:6px auto;padding:0;overflow:auto hidden;overscroll-behavior-x:contain;scrollbar-color:#9d8a71 transparent;scrollbar-width:thin;overflow-anchor:none}
+.scroll>div{contain:layout paint;flex:0 0 var(--stride);min-width:0;direction:ltr;overflow:hidden}
+.scroll>.volumeStart{margin-right:calc(var(--stride) * var(--cover-gap))}
+.scroll::after{content:"";flex:0 0 max(0px,100% - var(--stride))}
+.scroll article{width:112.35955056%}
+.scroll section{padding:0;width:89cqw;box-shadow:none}
+.scroll .leaf{border-inline-width:0;border-right:.27cqw solid #493e32}
+.scroll>div:first-child .leaf{border-right-width:.48cqw}
+/* 下一册封面前有留白，每册末叶都要独立收边。 */
+.scroll>div:has(+ .volumeStart) .leaf,
+.scroll>div:last-child .leaf{border-left:.48cqw solid}
+.scroll footer{width:89cqw;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(11px,2.3cqw,14px);padding:.7em 0;color:#796e5e}
+.scroll article[aria-current] footer{color:#902f1d}
+/* 每个长卷槽位上下放同一个半叶，统一使用主卷的横向滚动。 */
+main.scroll.compare{margin-block:9px}
+main.scroll.compare article{width:100%;padding-top:27px}
+main.scroll.compare section,main.scroll.compare footer{width:100%}
+main.scroll.compare footer{padding:3px 0}
+/* 长卷切换时维持排印内框的排版尺寸，仅把成对的版框等比缩放。 */
+main.scroll .frame{--stride:initial;display:block;container-type:inline-size;width:calc(var(--paper) * 100 / 89)}
+main.scroll .frame>:is(.cover,.facsimile,.leaf){width:89cqw;margin:0}
+main.scroll.compare section{height:calc(var(--stride) * 126 / 89)}
+main.scroll.compare .frame{transform:scale(.5);transform-origin:top left}
+@media(max-width:800px){header>div{flex-wrap:wrap;justify-content:center}main.scroll{width:100%}}
+
+/* 句读附在小字右下角，避开下一字及左右割注，不占格。 */
+main.punct :is(i,b)[data-stop]{position:relative}
+main.punct :is(i,b)[data-stop]::after{content:"";position:absolute;right:.03em;bottom:.04em;width:.21em;height:.21em;border-radius:50%;background:#953a24;pointer-events:none}
+main.punct :is(i,b)[data-stop="。"]::after{width:.30em;height:.30em;box-sizing:border-box;border:max(1px,.06em) solid #953a24;background:transparent}
+
+/* 校补字左侧细朱线，与右下句读分开。 */
+.col .supplied{box-shadow:inset .105cqw 0 #a33c28a6}
+.binding section{background:transparent;box-shadow:none}
+.cover{position:relative;height:126cqw;width:89cqw;margin:auto;overflow:hidden;isolation:isolate;
+ color:#2e2922;background:linear-gradient(90deg,#e3dcc9,#f2eddf 2%,#ede7d9 32%,#f2eddf 72%,#ede6d7 92.7%,#e4ddcc 93%,#eae2d1 100%);
+ border:.15cqw solid #776e5b80;border-radius:.6cqw .45cqw .7cqw 1cqw;box-shadow:inset 0 0 2cqw #6d56362b}
+.cover::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.12;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='450' height='635'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.043 .038' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23n)' d='M0 0h450v635H0z'/%3E%3C/svg%3E") center/cover}
+.slip{position:absolute;top:0;left:.9%;height:76%;width:22%;padding-top:7cqw;writing-mode:vertical-rl;
+ font:600 11.9cqw/19cqw "Kaiti TC","Kaiti SC",KaiTi,WenJinP0,serif;letter-spacing:1.7cqw;
+ background:linear-gradient(90deg,#e8dfcb,#faf4e4 6%,#f7efdd 98%,#e8dfcb);box-shadow:0 .2cqw .5cqw #372d1a50}
+.slip span,.slip small{position:absolute;top:42%;right:9%;font-size:7cqw;line-height:1;letter-spacing:.35cqw}
+.slip small{top:84%;right:31%;font-size:6.1cqw;line-height:1.02}
+.slip small{letter-spacing:0}
+.thread{position:absolute;right:-.2%;top:0;bottom:0;width:7.3%;border-left:.36cqw solid #ded3bc;box-shadow:-.17cqw 0 .23cqw #554c3f96}
+.thread i{position:absolute;left:0;width:100%;height:.42cqw;background:#e5dbc3;box-shadow:0 .12cqw .2cqw #5d513f}
+.thread i::before{content:"";position:absolute;left:-.56cqw;top:-.22cqw;width:.72cqw;height:.8cqw;border-radius:50%;background:#514a40}
+.thread i:nth-child(1){top:8%}.thread i:nth-child(2){top:36%}.thread i:nth-child(3){top:64%}.thread i:nth-child(4){top:92%}
+.binding img{aspect-ratio:89/126;object-fit:cover;object-position:18.6% 50%}
+
+
+/* 全书目录和原刻卷目共用同一组韵序。 */
+#showContents{color:#902f1d;border-bottom:1px solid currentColor}
+header button,header a,header h1{white-space:nowrap}
+header h1{margin:0;font-size:24px;line-height:1.25;letter-spacing:.08em}
+#bookHome{text-decoration:none}
+#bookHome small{font-size:.68em;letter-spacing:.04em}
+#bookHome span{font:normal .68em Georgia,serif;letter-spacing:0}
+.skip{position:fixed;top:6px;left:6px;z-index:20;padding:.5em;background:#fffdf4;transform:translateY(-150%)}
+.skip:focus{transform:none}
+.intro{max-width:46em;margin:.9em auto;padding:0 1.2em;line-height:1.65;color:#665847}
+#bookHome:is(:hover,:focus-visible){color:#902f1d}
+dialog{color:inherit;background:#fffdf4;border:1px solid #baad97;padding:0;width:min(92vw,54rem);max-height:84vh;box-shadow:0 1em 4em #29221638;overscroll-behavior:contain}
+dialog::backdrop{background:#241c1159}
+dialog>div{padding:0 1.5em 1.2em}
+dialog form{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:#fffdf4;border-bottom:1px solid #b3a489}
+dialog h2{font-size:1.3em;letter-spacing:.12em;margin:.8em 0}
+dialog button,dialog h3{color:#902f1d}
+#toc>div{padding:.8em 0;display:grid;grid-template-columns:7em 1fr;gap:.5em}
+#toc>div+div{border-top:1px solid #ddd4c2}
+#toc h3{font-weight:normal;font-size:1em;margin:.35em 0}
+#toc>div>div{display:flex;flex-wrap:wrap;gap:.2em .35em}
+#toc a{padding:.35em .45em;text-decoration:none;scroll-margin-block:4em}
+#toc a::after{content:attr(data-page);margin-left:.38em;font-size:.75em;color:#816e56}
+#toc a:is(:hover,:focus-visible),#toc [aria-current]{color:#902f1d;background:#f0e6d7}
+#toc [aria-current]{box-shadow:inset 0 -2px}
+#mergeInfo{width:min(92vw,28rem)}
+#mergeInfo p{font-family:WenJinP0,WenJinP2,WenJinP3,serif;font-size:1.15em;line-height:1.7}
+.col [data-jump]{display:contents;color:inherit;text-decoration:none}
+.col [data-jump]>*,.col [data-merged],.col [data-back]{cursor:pointer}
+.col [data-jump]:is(:hover,:focus-visible)>*,.col:has(>[data-back]:is(:hover,:focus-visible))>[data-back]{color:#902f1d;background:#b6773124}
+.col .inspect{position:absolute;right:0;top:0;width:32%;height:40%;min-width:12px;min-height:12px;cursor:help}
+.col b[data-merged]::before{content:"";position:absolute;top:12%;right:5%;width:.68cqw;height:.68cqw;transform:rotate(45deg);border:max(1px,.13cqw) solid #136b69;box-sizing:border-box}
+.col b[data-merged]:hover{background-color:#216e681f}
+@media(max-width:650px){
+ #toc>div{display:block}dialog>div{padding-inline:.85em}
+ #toc h3{margin-top:0}header>div{gap:.45em}
+}
+
+/* 顶栏。各组独立换行，选单的长度和当前页码不改变栏高。 */
+header{gap:.55em 1em;padding:10px 1.6vw;font-size:clamp(14px,1.08vw,17px)}
+header>div,header nav,.pagebox,.toggles,.views,.turn,.conversion{display:flex;align-items:center;gap:.45em;white-space:nowrap}
+header nav{gap:.8em}
+header button,header label{line-height:1.45}
+header button{padding:.3em .24em}
+header button:not(:disabled):hover,header label:hover,#pdf:hover{color:#902f1d}
+.choice{position:relative;text-align:left;padding-right:1.1em}
+.choice::after{content:"";position:absolute;right:.2em;top:39%;width:.31em;height:.31em;border:solid currentColor;border-width:0 1px 1px 0;transform:rotate(45deg)}
+.choice[aria-expanded=true]{color:#902f1d}
+.choice[aria-expanded=true]::after{transform:rotate(225deg);top:49%}
+.volumeNav{display:flex;align-items:center}
+.volumeNav button:not(.choice){font:1.45em/1 system-ui;width:1.15em;padding:.2em 0}
+.volumeNav button:disabled{opacity:.32;cursor:default}
+#volumeButton,#rhymeButton{width:6.75em}
+#typefaceButton,#regionButton{width:5.55em}
+#whenButton{width:6.6em}
+#choices{position:fixed;z-index:10;width:max-content;max-width:95vw;overflow:auto;overscroll-behavior:contain;background:#fffcf3;border:1px solid #bfb39d;box-shadow:0 5px 16px #49371b26;padding:4px;border-radius:5px;outline:none;scrollbar-width:thin}
+#choices>div{cursor:pointer;padding:.42em .9em;white-space:nowrap;border-radius:2px}
+#choices .fontCoverage{float:right;margin-left:1.5em;font-size:.82em;line-height:1.75;font-variant-numeric:tabular-nums;color:#796e5e;font-weight:400}
+#choices [aria-selected=true]{color:#902f1d;font-weight:600}
+#choices .cursor,#choices>div:hover{background:#eee6d7}
+#choices:hover .cursor:not(:hover){background:transparent}
+.pagebox,.views{gap:0;border:1px solid #b9af9d;border-radius:5px;background:#ffffff27}
+.pagebox button,.views button{padding:.28em .53em;line-height:1.45}
+.pagebox button[aria-pressed=true],.views button[aria-pressed=true]{box-shadow:none;background:#fffaf0;color:#902f1d;border-radius:4px}
+#leaf{background:transparent;border:none;border-inline:1px solid #c9c0af;width:3.25em;text-align:center;line-height:1.3;font-size:1em;font-family:inherit;font-variant-numeric:tabular-nums;color:inherit;border-radius:0;padding:.15em}
+#leaf:focus{outline:1px solid #99634d;background:#fffaf0}
+.conversion{cursor:pointer;gap:.26em;margin-left:.22em}
+#convert{margin:0;accent-color:#902f1d}
+.toggles{gap:.72em}
+.toggles label{position:relative;padding:.29em .04em}
+.toggles input{position:absolute;width:1px;height:1px;opacity:0}
+.toggles label:has(:checked){color:#902f1d;box-shadow:0 2px}
+.toggles label:has(:focus-visible){outline:2px solid #976143;outline-offset:3px}
+#pdf{font-size:.9em;letter-spacing:.04em;text-underline-offset:.22em}
+.turn{gap:.12em}
+.turn button{padding-inline:.35em}
+.turn button+button{border-left:1px solid #bcb09b;padding-left:.6em}
+@media(min-width:801px) and (max-width:1250px){
+ header{justify-content:center;column-gap:1.5em}
+ header nav{justify-content:center;flex-basis:100%;gap:1.5em}
+}
+@media(max-width:800px){
+ header{padding:6px 1.2vw;justify-content:center;gap:.38em .85em}
+ header nav{flex-wrap:wrap;justify-content:center;gap:.45em .8em}
+ header>div{gap:.28em}
+ .toggles{gap:.55em}
+}
+@media(max-width:450px){
+ header{font-size:13px}
+ .locate{width:100%;justify-content:space-between}
+ header h1{font-size:17px;letter-spacing:0}
+ .pagebox button,.views button{padding-inline:.38em}
+ #leaf{width:2.65em}
+ header nav{gap:.3em .6em}
+ .toggles{gap:.45em}
+ .turn button{font-size:0;padding:3px 5px}
+ .turn button::before{font-size:17px}
+ #prev::before{content:"→"}
+ #next::before{content:"←"}
+}
+@media print{#choices{display:none}}
+
+/* 书影与排印共用 section 及框高，外框之外的纸边在对照模式中保留。 */
+.facsimile{position:relative;overflow:hidden;height:126cqw;width:89cqw;margin:auto;background:#f7f4eb}
+.facsimile img{position:absolute;width:100%;height:100%;max-width:none}
+
+/* 大字在线查阅。浮窗独立滚动，不改变长卷宽度。 */
+#wordCard{position:fixed;z-index:6;width:min(23rem,calc(100vw - 16px));max-height:min(80vh,36rem);overflow:auto;overscroll-behavior:contain;
+ background:#fffdf5;border:1px solid #c0b09a;border-top:3px solid #903b2a;border-radius:4px;box-shadow:0 6px 25px #37261038;
+ padding:12px 17px 16px;font:16px/1.55 "Songti TC","Songti SC",WenJinP0,WenJinP2,WenJinP3,serif;scrollbar-width:thin}
+.traceInfo{padding-top:.5em;color:#655746;font:14px/1.65 "Songti TC",WenJinP0,WenJinP2,WenJinP3,serif}
+.wordTop,.wordTitle{display:flex;align-items:center;gap:12px}
+.wordTop{padding-bottom:7px;border-bottom:1px solid #d4c9b3}
+.wordTop strong{font:36px/1.2 WenJinP0,WenJinP2,WenJinP3,serif;color:#27231e}
+.wordTop span,.wordNote,.wordRow>span{font-size:14px;color:#77634e}
+.wordTop button{margin-left:auto;font:22px/1 sans-serif;color:#7d6a53}
+.wordTitle{margin:10px 0 4px;padding-top:9px;border-top:1px solid #d4c9b3;font-weight:600;letter-spacing:.08em}
+#wordCard a{color:#903b2a;text-decoration:none}
+#wordCard a:hover{text-decoration:underline}
+.wordTitle a{margin-left:auto;font-size:14px;font-weight:400}
+.sounds{padding-top:7px}
+.sound+.sound{border-top:1px dotted #d1c4ad;padding-top:6px;margin-top:6px}
+.wordRow{display:grid;grid-template-columns:5.3em 1fr;align-items:baseline;margin-top:3px;overflow-wrap:anywhere}
+.sound .wordRow:not(:first-child)>div{font-family:"Times New Roman",serif;font-size:18px}
+.modern .wordRow>div a{display:inline-block;margin-right:.72em}
+#openSearch{color:#902f1d}
+#search{width:min(94vw,38rem)}
+#search .queryLine{display:flex;align-items:center;gap:1em;margin:1em 0 .6em}
+#search label{cursor:pointer;white-space:nowrap}
+#exactOnly{accent-color:#902f1d;margin-right:.42em}
+#query{flex:1;min-width:0;background:#fffef9;border:1px solid #bcaf9c;padding:.45em .6em;outline-color:#976143;color:inherit;font:18px "Songti TC",WenJinP0,WenJinP2,WenJinP3,serif}
+#summary,.result span{font-size:14px;color:#756652}
+#matches{max-height:50vh;overflow:auto;overscroll-behavior:contain;margin-top:.75em}
+.result{display:grid;grid-template-columns:2.4em 4em 1fr;gap:.6em;align-items:center;padding:.68em 0;border-top:1px solid #dcd4c3}
+.result strong,#matches h3{font:30px/1.25 WenJinP0,WenJinP2,WenJinP3,serif}
+.result a::after{content:" ↗";font-size:.82em;color:#96674e}
+.result a{display:block;padding:.38em .45em;text-decoration:none}
+.result a:is(:hover,:focus){background:#f1e7d4;color:#902f1d}
+@media(max-width:560px){.locate{flex-wrap:wrap}.locate .pagebox{margin-inline:auto}}
+@media(max-width:450px){#volumeButton,#rhymeButton{width:auto;min-width:3.5em}.locate{gap:.1em}.result{font-size:14px;gap:.25em}}
+
+.col b[data-head]{cursor:pointer}
+.col b.pinned{background:#cb8c4340;outline:1px solid #996347}
+.wordTop :is(.pin,.back){font:inherit;font-size:14px;color:#903b2a}
+.wordTop .pin+button{margin-left:0}
+[data-fan]{cursor:help}
+.sound [data-fan],[data-fan]:hover{color:#903b2a;text-decoration:underline dotted;text-underline-offset:.18em}
+.fanTip{position:fixed;pointer-events:none;z-index:7;max-width:min(95vw,32rem);padding:8px 13px;border:1px solid #baa88b;
+ background:#fffdf4;box-shadow:0 3px 14px #37261030;font:15px/1.65 "Times New Roman","Songti TC",WenJinP0,WenJinP2,WenJinP3,serif}
+.fanTip strong{color:#903b2a;font-size:19px}
+
+/* 小韵首字与主读，底色不占字格。 */
+main .col b.smallLit,.groupInfo b{color:#17625d;background:#25766a26}
+main .col i.smallLit,.groupInfo span{color:#923519;background:#c967292b}
+.groupInfo{padding-top:8px;font-size:16px}
+.groupInfo b{font-size:19px;font-weight:normal}
+.groupInfo .leaderLink{padding:0;font-size:14px;color:#17625d}
+.leaderLink b{padding:0 .13em;text-decoration:underline dotted;text-underline-offset:.16em}
+.leaderLink:hover b,.leaderLink:focus-visible b{background:#25766a44}
+main .col b[data-head]:hover{background-color:#efc15e66}
+
+.result .matchPath{grid-column:2/-1;color:#78634d;line-height:1.6;min-width:0}
+.matchPath>div{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.7em}
+.result .matchPath span{font:16px/1.6 WenJinP0,WenJinP2,WenJinP3,serif;color:#23645c;white-space:nowrap}
+.matchPath small{font-size:13px}
+@media(max-width:450px){.result .matchPath{grid-column:1/-1}}
+
+#typefaceButton{width:auto;min-width:5.55em;white-space:nowrap}
+
+/* 新增排印字体按需加载，各自未收的码位用文津补齐。 */
+@font-face{font-family:gytwkai0;src:url("字体/TW-Kai.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gytwkai1;src:url("字体/TW-Kai-Ext-G.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gytwkai2;src:url("字体/TW-Kai-Ext-B.ttf") format("truetype");font-display:swap}
+main[data-font="twkai"] .col{font-family:gytwkai0,gytwkai1,gytwkai2,WenJinP0,WenJinP2,WenJinP3,serif}
+@font-face{font-family:gytwsung0;src:url("字体/TW-Sung.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gytwsung1;src:url("字体/TW-Sung-Ext-B.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gytwsung2;src:url("字体/TW-Sung-Ext-G.ttf") format("truetype");font-display:swap}
+main[data-font="twsung"] .col{font-family:gytwsung0,gytwsung1,gytwsung2,WenJinP0,WenJinP2,WenJinP3,serif}
+@font-face{font-family:gyjigmo0;src:url("https://raw.githubusercontent.com/chaos-kanbun/kanbun-editor-kori/c48eccfe62c438d44ccc73f685151454f89512d3/fonts/Jigmo.ttf") format("truetype"),url("字体/Jigmo.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gyjigmo1;src:url("https://raw.githubusercontent.com/chaos-kanbun/kanbun-editor-kori/c48eccfe62c438d44ccc73f685151454f89512d3/fonts/Jigmo2.ttf") format("truetype"),url("字体/Jigmo2.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gyjigmo2;src:url("https://raw.githubusercontent.com/chaos-kanbun/kanbun-editor-kori/c48eccfe62c438d44ccc73f685151454f89512d3/fonts/Jigmo3.ttf") format("truetype"),url("字体/Jigmo3.ttf") format("truetype");font-display:swap}
+main[data-font="jigmo"] .col{font-family:gyjigmo0,gyjigmo1,gyjigmo2,WenJinP0,WenJinP2,WenJinP3,serif}
+
+/* 纪年浮签只在悬停、轻触或键盘聚焦时显示。 */
+.col [data-era]{cursor:pointer}
+.col .dateLit{color:#864022;background:#dbad5436}
+.dateTip{position:fixed;z-index:8;pointer-events:none;max-width:min(21rem,calc(100vw - 12px));padding:.75rem 1rem;
+ border:1px solid #c1af8f;border-top:3px solid #913e2b;border-radius:4px;box-shadow:0 5px 20px #37261030;
+ color:#362c21;background:#fffdf4;font:16px/1.65 "Songti TC","Songti SC",serif;font-variant-numeric:tabular-nums}
+.dateTip strong{display:block;padding-right:1.4em;color:#883923;font-size:18px;letter-spacing:.04em;margin-bottom:.22em}
+.dateTip small{display:block;color:#755f47;border-top:1px solid #d8c9ad;margin-top:.35em;padding-top:.35em}
+.dateTip button{display:none;position:absolute;right:6px;top:6px;font:22px/1 sans-serif;color:#755f47}
+.dateTip.fixed{pointer-events:auto;user-select:text;-webkit-user-select:text;max-height:calc(100vh - 12px);overflow:auto}
+.dateTip.fixed button{display:block}
+
+.dateRow{display:grid;grid-template-columns:3em 4.4ch 1em 2.4ch 1em 2.4ch 1em 1fr;
+ align-items:baseline;column-gap:.18em;white-space:nowrap}
+.dateRow span:nth-child(even){text-align:right}
+.dateTotal span:first-child{grid-column:1/7;text-align:right}
+.dateRow em{justify-self:end;padding-inline:.45em .12em;font-size:.81em;font-style:italic;color:#88563c}
+@media(max-width:355px){.dateRow{font-size:14px}}
+
+#downloadButton{color:#902f1d;border:1px solid #bca790;border-radius:4px;padding:.24em .55em}
+#downloadButton:hover{background:#fffaf0}
+#downloads{width:min(92vw,29rem)}
+#downloads p{line-height:1.65}
+#downloads a{display:flex;align-items:center;gap:.75em;text-decoration:none;border-top:1px solid #ddd4c3;padding:.85em .3em}
+#downloads a:last-of-type{border-bottom:1px solid #ddd4c3}
+#downloads a:is(:hover,:focus-visible){background:#f1e7d4}
+#downloads b{font:600 .82em Georgia,serif;color:#902f1d;width:3.6em}
+#downloads a::after{content:"↓";color:#902f1d;margin-left:auto}

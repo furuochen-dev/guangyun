@@ -1,0 +1,846 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>廣韻靜嘉堂藏本.html</title>
+<meta name="description" content="閱讀靜嘉堂文庫藏《大宋重修廣韻》五卷，按二百零六韻查字，支援繁簡、異體字檢索。可上下對照直排正文與原書書影，查閱反切、音韻地位與中古音擬音。">
+<meta name="theme-color" content="#e7e3d9">
+<meta name="referrer" content="no-referrer">
+<meta property="og:type" content="website">
+<meta property="og:title" content="廣韻靜嘉堂藏本.html">
+<meta property="og:description" content="閱讀靜嘉堂文庫藏《大宋重修廣韻》五卷，按二百零六韻查字，支援繁簡、異體字檢索。可上下對照直排正文與原書書影，查閱反切、音韻地位與中古音擬音。">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/svg+xml" sizes="any" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201060%201060%22%3E%3Crect%20width%3D%221060%22%20height%3D%221060%22%20rx%3D%22170%22%20fill%3D%22%23ffda58%22%2F%3E%3Cpath%20transform%3D%22translate%28111%20860%29%20scale%28.9%20-.9%29%22%20fill%3D%22%2326221c%22%20stroke%3D%22%2326221c%22%20stroke-width%3D%2212%22%20stroke-linejoin%3D%22round%22%20d%3D%22M224%20654%20857%20692Q873%20694%20873%20702Q873%20709%20864.0%20717.0Q855%20725%20844.0%20731.0Q833%20737%20826%20737Q823%20737%20817%20735Q797%20726%20767%20725L550%20712L551%20789Q551%20801%20538.0%20807.0Q525%20813%20512.0%20815.0Q499%20817%20499%20817Q488%20817%20488%20811Q488%20809%20490%20805Q502%20788%20502%20769L503%20709L231%20692Q206%20707%20192.0%20713.5Q178%20720%20173%20720Q167%20720%20167%20714Q167%20711%20169%20703Q173%20685%20174.5%20661.0Q176%20637%20176%20617V563Q176%20452%20167.5%20366.0Q159%20280%20142.5%20211.0Q126%20142%20102.5%2083.5Q79%2025%2048%20-31Q39%20-49%2039%20-58Q39%20-67%2045%20-67Q56%20-67%2072%20-43Q110%2013%20138.5%2071.0Q167%20129%20186.0%20202.5Q205%20276%20214.5%20374.5Q224%20473%20224%20609ZM656%20565%20795%20574Q810%20576%20810%20584Q810%20592%20797.0%20602.5Q784%20613%20773%20613Q769%20613%20763%20611Q756%20608%20747.5%20607.0Q739%20606%20727%20605L661%20601L665%20640V642Q665%20653%20646.5%20662.0Q628%20671%20616%20671Q609%20671%20609%20666Q609%20665%20609.5%20664.0Q610%20663%20610%20662Q613%20652%20615.0%20643.5Q617%20635%20617%20624V617L616%20598L457%20587L455%20629Q454%20641%20443.5%20646.0Q433%20651%20422.5%20652.0Q412%20653%20409%20653Q401%20653%20401%20649Q401%20647%20402%20645Q408%20633%20411.0%20623.5Q414%20614%20415%20603L416%20585L329%20579H318Q310%20579%20301.0%20580.0Q292%20581%20284%20583Q283%20583%20282.0%20583.5Q281%20584%20280%20584Q276%20584%20276%20580Q276%20577%20277%20575Q279%20568%20283.5%20563.0Q288%20558%20295%20552Q304%20543%20324%20543Q327%20543%20331.5%20543.0Q336%20543%20340%20544L418%20549L420%20508Q421%20503%20421.0%20498.0Q421%20493%20421%20488Q421%20484%20421.0%20479.0Q421%20474%20419%20468Q419%20467%20418.5%20465.0Q418%20463%20418%20461Q418%20448%20432.0%20441.5Q446%20435%20453%20435Q464%20435%20464%20447V458L658%20469Q670%20469%20670%20477Q670%20485%20650%20502ZM613%20562%20609%20501%20462%20492%20459%20552ZM371%2074%20765%2093Q782%2093%20782%20102Q782%20112%20764%20128L783%20292Q783%20295%20784.5%20298.0Q786%20301%20786%20305Q786%20318%20772.5%20323.5Q759%20329%20756%20329Q754%20329%20751.5%20328.5Q749%20328%20747%20328L565%20319V379L878%20397Q892%20399%20892%20407Q892%20415%20880%20425Q864%20438%20855%20438Q852%20438%20846%20436Q834%20433%20825.5%20431.5Q817%20430%20804%20429L287%20399Q282%20399%20277.0%20398.5Q272%20398%20267%20398Q251%20398%20236%20402Q235%20402%20234.0%20402.5Q233%20403%20232%20403Q228%20403%20228%20399Q228%20397%20229%20395Q231%20388%20240.5%20375.0Q250%20362%20272%20362Q276%20362%20281.0%20362.5Q286%20363%20291%20363L523%20376V317L352%20309Q315%20324%20304%20324Q296%20324%20296%20318Q296%20313%20299%20307Q303%20298%20306.0%20289.0Q309%20280%20310%20271L326%20123Q327%20118%20327.0%20113.5Q327%20109%20327%20104Q327%2098%20327.0%2093.0Q327%2088%20326%2083V78Q326%2067%20338.0%2059.5Q350%2052%20359%2052Q372%2052%20372%2065V67ZM739%20291%20734%20231%20564%20223%20565%20283ZM523%20281V221L358%20214L352%20273ZM731%20196%20725%20126%20564%20118V188ZM523%20186V116L368%20108L361%20179ZM857%20-77Q865%20-77%20873.5%20-66.0Q882%20-55%20882%20-43Q882%20-35%20876.5%20-30.5Q871%20-26%20861%20-22Q814%201%20757.0%2021.5Q700%2042%20639%2061Q630%2064%20624%2064Q613%2064%20609.0%2052.0Q605%2040%20605%2038Q605%2026%20621%2020Q682%20-1%20735.0%20-23.0Q788%20-45%20837%20-70Q851%20-77%20857%20-77ZM470%201Q481%205%20481%2014Q481%2019%20475.0%2030.5Q469%2042%20460.5%2052.0Q452%2062%20444%2062Q439%2062%20432%2052Q421%2036%20384.0%2016.0Q347%20-4%20296.5%20-23.0Q246%20-42%20192%20-59Q172%20-66%20172%20-75Q172%20-83%20189%20-83Q202%20-83%20241.5%20-75.0Q281%20-67%20340.0%20-48.5Q399%20-30%20470%201Z%22%2F%3E%3C%2Fsvg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "name": "廣韻靜嘉堂藏本.html",
+  "inLanguage": "zh-Hant",
+  "description": "閱讀靜嘉堂文庫藏《大宋重修廣韻》五卷，按二百零六韻查字，支援繁簡、異體字檢索。可上下對照直排正文與原書書影，查閱反切、音韻地位與中古音擬音。",
+  "mainEntity": {
+    "@type": "Book",
+    "name": "大宋重修廣韻",
+    "alternateName": [
+      "廣韻",
+      "广韵"
+    ],
+    "bookEdition": "靜嘉堂文庫藏本",
+    "inLanguage": "zh-Hant",
+    "description": "《大宋重修廣韻》五卷，分上平聲、下平聲、上聲、去聲、入聲，共二百零六韻。"
+  }
+}
+</script>
+<link rel="alternate" type="text/plain" href="廣韻.txt" title="廣韻純文字版">
+<link rel="stylesheet" href="排版.css">
+</head>
+<body>
+<a class="skip" href="#reader">跳至正文</a>
+<header>
+<div class="locate"><h1><a id="bookHome" href="#卷前-1封面" title="回到第一頁">廣韻<small>靜嘉堂藏本</small><span>.html</span></a></h1>
+<button id="showContents" aria-haspopup="dialog">目錄</button>
+<button id="openSearch" aria-haspopup="dialog" title="搜尋正文大字（/）">搜字</button>
+<div class="volumeNav" role="group" aria-label="切換卷次">
+<button id="nextVolume" title="下一卷" aria-label="下一卷">‹</button>
+<select id="volume" aria-label="卷"></select>
+<button id="prevVolume" title="上一卷" aria-label="上一卷">›</button>
+</div>
+<select id="rhyme" aria-label="韻目"></select>
+<div class="pagebox" role="group" aria-label="依底本頁碼跳轉">
+<button id="leftSide" title="左半葉" aria-pressed="false">左</button>
+<input id="leaf" inputmode="numeric" maxlength="3" autocomplete="off" aria-label="底本頁碼" title="輸入頁碼，按 Enter 跳轉">
+<button id="rightSide" title="右半葉" aria-pressed="false">右</button>
+</div>
+</div>
+<div class="lettering">
+<select id="typeface" aria-label="排印字體"><option value="song">文津宋體</option><option value="twkai">全字庫正楷體</option><option value="twsung">全字庫正宋體</option><option value="jigmo">字雲 Jigmo</option><option value="hei" data-label="思源黑體＋遍黑體">黑體</option><option value="kai" data-label="原楷體＋花園">原楷體</option></select>
+<label class="conversion" title="取消勾選即全用底本原字"><input id="convert" type="checkbox">轉換</label>
+<select id="when" aria-label="地區用字轉換時機" title="選擇滑鼠移到字上或移開時顯示地區用字">
+<option value="over">懸停時轉換</option>
+<option value="away" selected>移開時轉換</option>
+</select>
+<select id="region" aria-label="地區用字" title="只轉換不同碼位的用字，不切換字體。青色菱形標示合併的大字，點按可查原字。">
+<option value="cn">大陸簡體</option>
+<option value="tw">臺灣正體</option>
+<option value="hk">香港繁體</option>
+<option value="jp">日本新字體</option>
+</select>
+</div>
+<nav aria-label="閱讀設定與翻頁">
+<div class="toggles">
+<label title="左右滑動，或向下滾動讀下一欄"><input id="strip" type="checkbox" checked>長卷</label>
+<label title="顯示欄間細線，分頁線保留"><input id="rules" type="checkbox" checked>欄線</label>
+<label title="全書試點，含自動句讀，尚待校訂。空心為句，實心為讀。"><input id="punct" type="checkbox" checked>句讀</label>
+<label title="顯示排印字格"><input id="grid" type="checkbox">字格</label>
+</div>
+<div class="views" role="group" aria-label="閱讀模式"><button aria-pressed="true">排印</button><button aria-pressed="false">書影</button><button aria-pressed="false">對照</button></div>
+<a id="pdf" href="https://upload.wikimedia.org/wikipedia/commons/7/7e/SBL015_%E5%BB%A3%E9%9F%BB.pdf" title="開啟底本 PDF">PDF</a>
+<div class="turn"><button id="prev" aria-label="上一葉" title="上一葉（方向鍵 →）">上一葉</button><button id="next" aria-label="下一葉" title="下一葉（方向鍵 ←）">下一葉</button></div>
+<button id="downloadButton" aria-haspopup="dialog" aria-controls="downloads">下載</button>
+</nav>
+</header>
+<div id="choices" role="listbox" tabindex="-1" hidden></div>
+<dialog id="downloads" aria-labelledby="downloadsTitle"><div>
+<form method="dialog"><h2 id="downloadsTitle">下載《廣韻》</h2><button aria-label="關閉下載" autofocus>關閉</button></form>
+<p>真的就只是一個 HTML 檔。</p>
+<a id="saveHTML" href="廣韻靜嘉堂藏本.html" download="廣韻靜嘉堂藏本.html"><b>HTML</b>廣韻靜嘉堂藏本.html</a>
+<a id="saveCSS" href="排版.css" download="排版.css"><b>CSS</b>排版.css</a>
+
+</div></dialog>
+<dialog id="contents" aria-labelledby="tocTitle"><div>
+<form method="dialog"><h2 id="tocTitle">廣韻目錄</h2><button aria-label="關閉目錄" autofocus>關閉</button></form>
+<p class="intro">閱讀靜嘉堂文庫藏《大宋重修廣韻》五卷，按二百零六韻查字，支援繁簡、異體字檢索。可上下對照直排正文與原書書影，查閱反切、音韻地位與中古音擬音。</p>
+<div id="toc"></div></div></dialog>
+<dialog id="mergeInfo" aria-labelledby="mergedText"><div>
+<form method="dialog"><h2>合併字</h2><button aria-label="關閉" autofocus>關閉</button></form>
+<p id="mergedText"></p><p id="groupText"></p></div></dialog>
+<dialog id="search" aria-labelledby="searchTitle"><div>
+<form method="dialog"><h2 id="searchTitle">搜字</h2><button aria-label="關閉搜字">關閉</button></form>
+<div class="queryLine"><input id="query" type="search" aria-label="查正文大字" placeholder="輸入簡體、繁體或異體字" autocomplete="off" autofocus>
+<label><input type="checkbox" id="exactOnly">只看原字</label></div>
+<div id="summary" role="status"></div>
+<div id="matches"></div>
+</div></dialog>
+<aside id="wordCard" hidden aria-label="字頭查詢"></aside>
+<main id="reader" tabindex="0" aria-label="廣韻正文"></main>
+<noscript><p class="intro">請開啟 JavaScript 使用直排閱讀與搜字功能，或閱讀<a href="廣韻.txt">《廣韻》純文字版</a>及<a href="https://upload.wikimedia.org/wikipedia/commons/7/7e/SBL015_%E5%BB%A3%E9%9F%BB.pdf">靜嘉堂藏本 PDF</a>。</p></noscript>
+{pages}
+<script>
+const byId=id=>document.getElementById(id)
+const names=['卷前','卷一 上平聲','卷二 下平聲','卷三 上聲','卷四 去聲','卷五 入聲','附文']
+const book=new Map([...document.querySelectorAll('[data-tag]')].map(el=>[el.dataset.tag,el]))
+const tags=[...book.keys()]
+const rhymes={rhymes}
+const narrow=matchMedia('(max-width:800px)')
+const main=document.querySelector('main')
+const typeface=byId('typeface')
+function applyTypeface(){
+ main.dataset.font=typeface.value
+ main.classList.toggle('legacy',typeface.value==='kai')
+ main.classList.toggle('song',typeface.value==='song')
+}
+typeface.onchange=applyTypeface
+applyTypeface()
+const modes=document.querySelectorAll('.views button')
+const volume=byId('volume'), rhyme=byId('rhyme'), leaf=byId('leaf')
+const prev=byId('prev'), next=byId('next'), grid=byId('grid')
+const part=t=>book.get(t).dataset.volume
+const number=t=>Number(t.slice(0,-1))
+const pageName=t=>number(t)+' 頁'+(t.endsWith('C')?'封面':t.endsWith('R')?'右':'左')
+let mode=0, activeVolume, current
+for(const v of new Set(tags.map(part))) volume.add(new Option(names[v],v))
+const strip=byId('strip')
+const punct=byId('punct')
+punct.onchange=()=>main.classList.toggle('punct',punct.checked)
+punct.onchange()
+const rules=byId('rules')
+rules.onchange=()=>main.classList.toggle('no-rules',!rules.checked)
+rules.onchange()
+const positions=new Map(tags.map((tag,i)=>[tag,i]))
+const starts=new Map()
+let lastRhyme
+for(const t of tags){
+ const found=rhymes.find(([v,name,tag])=>tag===t)
+ if(found)lastRhyme=found
+ if(t.endsWith('C'))lastRhyme=null
+ if(lastRhyme&&lastRhyme[0]===part(t)) starts.set(t,lastRhyme[2])
+}
+// 物理册间留白不占页码。封面的滚动目标包含它右侧的空隙。
+const coverGap=1/8
+const stripStarts=[]
+let nextStart=0
+for(const t of tags){
+ stripStarts.push(nextStart)
+ nextStart+=1+(t.endsWith('C')?coverGap:0)
+}
+let savedPosition, scrolling=false, stride=0, slots=[], mounted=new Set(), pending=0, hashTimer
+// 转换只读底本字格，每次从原字开始，保留标点、校记和摹字。
+const regions={regions}
+const scanFrames={scanFrames}
+const convert=byId('convert')
+const region=byId('region'), when=byId('when')
+function reading(t){
+ const html=book.get(t).textContent.replace(/<img [^>]*>/g,'')
+ const key=convert.checked?region.value:'', map=regions.maps[key]
+ if(!map)return html
+ const merged=regions.collisions[key]
+ const onHover=when.value==='over'
+ return html.replace(/<([bi])( [^>]+)>(<span class="circle">○<\/span>)?([^<])<\/[bi]>/gu,
+   (all,kind,attrs,circle,original)=>{
+     const ch=map[original]||original
+     if(kind==='b'&&attrs.includes(' data-head ')&&merged?.[ch]){
+       attrs+=' data-merged="'+original+'" tabindex="0" role="button" aria-label="'+ch+'，查看合併前原字'+original+'" title="原字 '+original+' · 點按查看合併字"'
+     }else if(ch===original)return all
+     if(ch!==original)attrs+=' data-original="'+original+'" data-alt="'+(onHover?ch:original)+'"'
+     return '<'+kind+attrs+'>'+(circle||'')+(onHover?original:ch)+'</'+kind+'>'
+   })
+}
+// 每次只改字格内的文字节点，保留圈号、校记、合并标记与目录链接。
+function swapGlyph(e){
+ if(e.pointerType==='touch')return
+ const cell=e.target.closest('[data-alt]')
+ if(!cell||cell.contains(e.relatedTarget))return
+ const hover=e.type==='pointerover'
+ if(hover===cell.hasAttribute('data-hovered'))return
+ const node=Array.from(cell.childNodes).find(n=>n.nodeType===Node.TEXT_NODE)
+ if(!node)return
+ const visible=node.data
+ node.data=cell.dataset.alt
+ cell.dataset.alt=visible
+ cell.toggleAttribute('data-hovered',hover)
+}
+main.addEventListener('pointerover',swapGlyph)
+main.addEventListener('pointerout',swapGlyph)
+function syncConversion(){
+ when.disabled=region.disabled=!convert.checked
+ syncMenus()
+}
+convert.onchange=when.onchange=region.onchange=()=>{
+ syncConversion()
+ if(mode===1)return
+ if(scrolling){
+   for(const i of mounted)loadLeaf(i)
+   mount(positions.get(current))
+ }else render(true)
+}
+byId('downloadButton').onclick=()=>{
+ closeMenu()
+ closeWord()
+ hideDate()
+ byId('saveHTML').href=location.href.split('#')[0]
+ byId('saveCSS').href=document.querySelector('link[rel="stylesheet"]').href
+ byId('downloads').showModal()
+}
+const contents=byId('contents')
+const toc=byId('toc')
+const front=[['001C','封面'],['004L','勑牒'],['005L','撰集諸家'],['006R','陸法言序'],['007L','孫愐唐韻序'],['009L','論切韻']]
+const appendix=[['301L','雙聲疊韻法、六書'],['302R','八體、辯字五音法、辯十四聲例法'],['302L','辯四聲輕清重濁法']]
+// 公开链接按卷、韵、底本页定位。页内仍用半叶编号，旧书签也能直接打开。
+const leafLinks=new Map(),linkTargets=new Map()
+function anchorFor(tag,selected){
+ const id=tag+(selected?'~'+selected:'')
+ if(leafLinks.has(id))return leafLinks.get(id)
+ const v=part(tag)
+ const title=names[v].replace(' ','-')
+ const side=number(tag)+({C:'封面',R:'右',L:'左'})[tag.slice(-1)]
+ const list=rhymes.filter(r=>r[0]===v)
+ const fields=[title]
+ if(selected){
+   const code=String(selected)
+   if(code.startsWith('h')){
+     const glyph=Array.from(headColumns[tag].join(''))[Number(code.slice(1))-1]
+     const row=list[searchOrder(tag,code)-1]
+     if(row)fields.push(row[1])
+     fields.push(glyph,side,'字'+code.slice(1))
+     return '#'+encodeURIComponent(fields.join('-'))
+   }
+   const back=code.startsWith('m')
+   if(back)fields.push('卷目')
+   fields.push(list[Number(back?code.slice(1):code)-1][1])
+ }else{
+   const entry=[...front,...appendix].find(([t])=>tag===t)
+   if(entry&&!tag.endsWith('C'))fields.push(entry[1])
+ }
+ fields.push(side)
+ const hash='#'+encodeURIComponent(fields.join('-'))
+ leafLinks.set(id,hash)
+ linkTargets.set(hash,id)
+ return hash
+}
+function parseAnchor(hash){
+ const old=hash.match(/^#p(\d{3}[RLC])(?:~([mh]?\d+))?$/)
+ if(old)return [old[1],old[2]]
+ let decoded
+ try{decoded=decodeURIComponent(hash.slice(1))}catch{return []}
+ const id=linkTargets.get('#'+encodeURIComponent(decoded))
+ if(id)return id.split('~')
+ const hit=decoded.match(/-(\d+)(右|左)-字(\d+)$/)
+ if(!hit)return []
+ const t=hit[1].padStart(3,'0')+(hit[2]==='右'?'R':'L')
+ if(!headColumns[t]||!Number(hit[3])||Number(hit[3])>Array.from(headColumns[t].join('')).length)return []
+ return [t,'h'+hit[3]]
+}
+
+for(const t of tags)anchorFor(t)
+let contentsSource
+function makeContents(){
+ for(let v=0;v<names.length;v++){
+   const group=document.createElement('div')
+   const heading=document.createElement('h3')
+   heading.textContent=names[v]
+   group.append(heading)
+   const links=document.createElement('div')
+   function add(t,title,order){
+     const a=document.createElement('a')
+     a.href=anchorFor(t,order)
+     a.textContent=title
+     a.title='跳至'+names[v]+' · '+title+' · '+pageName(t)
+     a.setAttribute('aria-label',a.title)
+     a.dataset.page=pageName(t).replace(' 頁','')
+     a.onclick=e=>{
+       if(e.ctrlKey||e.metaKey||e.shiftKey)return
+       e.preventDefault()
+       contents.close()
+       go(t,order)
+       contentsSource=location.hash
+     }
+     links.append(a)
+   }
+   if(v===0||v===6){
+     for(const [t,title] of v?appendix:front)add(t,title)
+   }else{
+     const start=tags.find(t=>+part(t)===v&&!t.endsWith('C'))
+     add(start,'卷目')
+     let order=0
+     for(const [vol,title,t] of rhymes)if(+vol===v)add(t,title,++order)
+   }
+   group.append(links)
+   toc.append(group)
+ }
+}
+byId('showContents').onclick=()=>{
+ if(!toc.children.length)makeContents()
+ const active=rhyme.value?anchorFor(rhyme.value,rhyme.selectedIndex):anchorFor(current)
+ for(const a of toc.querySelectorAll('a')){
+   if(a.hash===active)a.setAttribute('aria-current','location')
+   else a.removeAttribute('aria-current')
+ }
+ contents.showModal()
+ toc.querySelector('[aria-current]')?.scrollIntoView({block:'nearest'})
+}
+function followCell(e){
+ const cell=e.target.closest('[data-jump],[data-back],[data-merged]')
+ if(!cell)return
+ if(e.type==='keydown'){
+   if(e.key!=='Enter'&&e.key!==' ')return
+   e.preventDefault()
+ }
+ if(cell.dataset.back&&!e.target.closest('.inspect')){
+   if(contentsSource===location.hash&&contentsSource===anchorFor(cell.closest('article').id.slice(1),cell.dataset.back.split('~m')[1]))byId('showContents').click()
+   else{
+     const [t,order]=cell.dataset.back.split('~')
+     go(t,order)
+   }
+ }else if(cell.dataset.jump){
+   if(e.type==='click'&&(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey))return
+   e.preventDefault()
+   const [t,order]=cell.dataset.jump.split('~')
+   go(t,order)
+ }else{
+   const original=cell.dataset.merged
+   const ch=regions.maps[region.value][original]||original
+   const group=regions.collisions[region.value][ch]
+   byId('mergedText').textContent='底本「'+original+'」　→　'+region.selectedOptions[0].text+'「'+ch+'」'
+   byId('groupText').textContent=Array.from(group).length>1?'本書同形字頭　'+Array.from(group).join('、'):'字表列有多個對應字，本書大字只見此形。'
+   byId('mergeInfo').showModal()
+ }
+}
+main.addEventListener('click',followCell)
+main.addEventListener('keydown',followCell)
+for(const dialog of document.querySelectorAll('dialog')){
+ dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
+}
+// 韵序、圈和韵首字共用一个返回目标。保留各自的网格位置和单字悬停。
+const headings=new Map()
+const counts=new Map()
+for(const [v,title,t,k,source] of rhymes){
+ const n=(counts.get(v)||0)+1
+ counts.set(v,n)
+ anchorFor(t,n)
+ anchorFor(source,'m'+n)
+ if(!headings.has(t))headings.set(t,[])
+ headings.get(t).push({k,title,back:source+'~m'+n})
+}
+function bindHeadings(article){
+ if(mode===1)return
+ bindGroups(article)
+ for(const link of article.querySelectorAll('[data-jump]')){
+   const [tag,order]=link.dataset.jump.split('~')
+   link.title=link.getAttribute('aria-label')+' · '+pageName(tag)
+   link.href=anchorFor(tag,order)
+ }
+ for(const target of article.querySelectorAll('b[data-merged]')){
+   target.removeAttribute('title')
+
+     const inspect=document.createElement('span')
+     inspect.className='inspect'
+     inspect.title='查看合併字 · 原字'+target.dataset.merged
+     inspect.setAttribute('aria-label',inspect.title)
+     inspect.setAttribute('role','button')
+     inspect.tabIndex=0
+     target.append(inspect)
+    }
+ const rows=headings.get(article.id.slice(1))
+ if(!rows)return
+ const cols=article.querySelectorAll('.col')
+ for(const {k,title,back} of rows){
+   const col=cols[k-1]
+   const target=col.querySelector('b[data-head]')
+   if(!target)continue
+   for(const cell of col.children){
+     cell.dataset.back=back
+     cell.title='返回目錄 · '+title
+     if(cell===target)break
+   }
+   target.tabIndex=0
+   target.setAttribute('aria-label',target.title)
+   target.setAttribute('role','link')
+
+ }
+}
+function showRhyme(order){
+ if(!order||mode===1)return
+ if(order.startsWith('h'))return showHit(order)
+ const returning=order.startsWith('m')
+ const n=Number(returning?order.slice(1):order)
+ const r=rhymes.filter(row=>row[0]===part(current))[n-1]
+ if(!r||r[returning?4:2]!==current)return
+ const article=byId('p'+current)
+ const entry=returning?article.querySelector('[data-jump="'+r[2]+'~'+n+'"]'):null
+ const col=returning?entry?.closest('.col'):article.querySelectorAll('.col')[r[3]-1]
+ if(!col)return
+ const nodes=returning?[...entry.children]:[...col.querySelectorAll('[data-back]')]
+ if(scrolling&&main.clientWidth<stride){
+   const edge=main.getBoundingClientRect().left
+   const bounds=col.getBoundingClientRect()
+   if(bounds.left<edge)main.scrollLeft-=Math.min(stride-main.clientWidth,edge-bounds.left+main.clientWidth/3)
+ }
+ if(!scrolling)requestAnimationFrame(()=>nodes[0]?.scrollIntoView({block:'nearest'}))
+ for(const node of nodes)node.animate([{backgroundColor:'#b6773155',color:'#902f1d'},{backgroundColor:'transparent'}],{duration:1800})
+}
+function updateControls(tag,selected){
+ current=tag
+ const v=part(current)
+ if(v!==activeVolume){
+   if(opened===rhyme)closeMenu()
+   activeVolume=v
+   rhyme.replaceChildren(new Option('韻目',''))
+   for(const [vol,name,t] of rhymes)if(vol===v)rhyme.add(new Option(name,t))
+   rhyme.disabled=rhyme.length===1
+ }
+ volume.value=v
+ byId('prevVolume').disabled=volume.selectedIndex===0
+ byId('nextVolume').disabled=volume.selectedIndex===volume.length-1
+ leaf.value=String(number(current))
+ updateSides()
+ const choice=rhyme.options[Number(selected?.startsWith('h')?searchOrder(tag,selected):selected)]
+ if(choice && choice.value===current)rhyme.selectedIndex=choice.index
+ else rhyme.value=starts.get(current)||''
+ byId('pdf').title='開啟底本 PDF · 第 '+number(current)+' 頁'
+ byId('pdf').hash='page='+number(current)
+ syncMenus()
+ const i=positions.get(current)
+ prev.disabled=i===0
+ next.disabled=i===tags.length-1
+ prev.onclick=()=>go(tags[i-1])
+ next.onclick=()=>go(tags[i+1])
+ main.setAttribute('aria-label','廣韻正文 · '+names[v]+' · '+pageName(current))
+}
+document.querySelector('.skip').onclick=e=>{
+ e.preventDefault()
+ main.focus({preventScroll:true})
+}
+byId('bookHome').onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ e.preventDefault()
+ go(tags[0])
+}
+function go(tag,selected){
+ if(!book.has(tag))return
+ contentsSource=null
+ clearTimeout(hashTimer)
+ const hash=anchorFor(tag,selected)
+ if(location.hash!==hash)history.pushState(null,'',hash)
+ render()
+}
+// 占位宽度始终固定，远处半叶只留空壳，卸载不会改变滚动位置。
+const capacity=7
+let warmTimer
+// 一个半叶共用同一套字格和书影，切换模式只增减对应的 section。
+const leafCache=new Map()
+function framed(content){
+ const section=document.createElement('section')
+ const frame=document.createElement('div')
+ frame.className='frame'
+ frame.append(content)
+ section.append(frame)
+ return section
+}
+function cachedLeaf(t){
+ let item=leafCache.get(t)
+ if(!item){
+   const raw=book.get(t).textContent
+   const shell=document.createElement('template')
+   shell.innerHTML=raw.replace(/<section>[\s\S]*?<\/section>/,'')
+   const article=shell.content.firstElementChild
+   const img=article.querySelector('img')
+   const box=scanFrames[t]
+   const scan=document.createElement('div')
+   scan.className='facsimile'
+   if(box)Object.assign(img.style,{width:box[0]+'%',height:box[1]+'%',left:box[2]+'%',top:box[3]+'%'})
+   scan.append(img)
+   item={article,scan:framed(scan)}
+   leafCache.set(t,item)
+ }
+ const {article,scan}=item
+ const key=convert.checked?region.value+when.value:''
+ if(mode===1)item.print?.remove()
+ else{
+   if(item.key!==key){
+     item.print?.remove()
+     const tmp=document.createElement('div')
+     tmp.innerHTML=reading(t)
+     bindHeadings(tmp.firstElementChild)
+     item.print=framed(tmp.querySelector('section').firstElementChild)
+     item.key=key
+   }
+   if(!item.print.parentNode)article.prepend(item.print)
+ }
+ if(mode===0)scan.remove()
+ else if(!scan.parentNode)article.lastElementChild.before(scan)
+ return article
+}
+function loadLeaf(j){
+ const article=cachedLeaf(tags[j])
+ if(slots[j].firstElementChild!==article)slots[j].replaceChildren(article)
+}
+function fill(j){
+ if(mounted.has(j))return
+ loadLeaf(j)
+ mounted.add(j)
+}
+function mount(i,retain=false){
+ clearTimeout(warmTimer)
+ // 多计一个半叶，覆盖横滚时两端各露一部分的情况。
+ const visible=Math.min(capacity,Math.ceil(main.clientWidth/stride)+1)
+ const before=Math.floor((capacity-visible)/2)
+ let from=Math.max(0,Math.min(i-before,tags.length-capacity))
+ // 模式切换后若视口仍被覆盖，沿用原窗口，避免反复淘汰边缘半叶。
+ if(retain&&mounted.size){
+   const first=Math.min(...mounted)
+   if(first<=i&&first+capacity>=Math.min(i+visible,tags.length))from=first
+ }
+ const to=Math.min(tags.length,from+capacity)
+ for(const j of mounted)if(j<from||j>=to){
+   slots[j].replaceChildren()
+   mounted.delete(j)
+   leafCache.delete(tags[j])
+ }
+ const end=Math.min(i+visible,to)
+ for(let j=i;j<end;j++)fill(j)
+ for(const j of mounted){
+   const a=slots[j].firstElementChild
+   if(j===i)a.setAttribute('aria-current','page')
+   else a.removeAttribute('aria-current')
+ }
+ // 只补目标附近的空位。连续翻动时取消旧任务，停稳后由近到远逐叶补齐。
+ const queue=[]
+ for(let d=1;end+d-1<to||i-d>=from;d++){
+   if(end+d-1<to&&!mounted.has(end+d-1))queue.push(end+d-1)
+   if(i-d>=from&&!mounted.has(i-d))queue.push(i-d)
+ }
+ function warm(){
+   fill(queue.shift())
+   if(queue.length)warmTimer=setTimeout(warm,32)
+ }
+ if(queue.length)warmTimer=setTimeout(warm,70)
+}
+function stripOffset(){
+ const start=stripStarts[positions.get(current)]
+ if(!stride||Math.abs(main.scrollLeft+stride*start)<=1)return start
+ return Math.max(0,-main.scrollLeft/stride)
+}
+function resizeStrip(retain=false,priorOffset){
+ if(mode===2&&!scrolling){
+   main.style.setProperty('--room',Math.max(180,innerHeight-document.querySelector('header').offsetHeight)+'px')
+   return
+ }
+ if(!scrolling)return
+ const offset=retain===true?priorOffset:stripOffset()
+ // 三种模式共享可用高度。切换时复用原高度，不在改动版面后强制测量。
+ const height=retain===true?parseFloat(main.style.height):Math.max(180,innerHeight-document.querySelector('header').offsetHeight-18)
+ main.style.height=height+'px'
+ // 与分页排印共用字格尺度。原版框宽为容器的 89%，高为 126%。
+ stride=Math.max(90,Math.floor((height-66)*.89/1.26))
+ main.style.setProperty('--paper',stride+'px')
+ if(mode===2)stride/=2
+ main.style.setProperty('--stride',stride+'px')
+ // 超宽窗口也要留出一个半叶的滑动余量。
+ main.style.maxWidth=(capacity-1)*stride+'px'
+ main.scrollLeft=-offset*stride
+ mount(positions.get(current),retain===true)
+}
+function scrollToPage(keep){
+ if(!scrolling){
+   scrolling=true
+   main.classList.add('scroll')
+   leafCache.clear()
+   main.style.setProperty('--cover-gap',coverGap)
+   slots=tags.map(t=>{
+     const slot=document.createElement('div')
+     if(t.endsWith('C'))slot.className='volumeStart'
+     return slot
+   })
+   main.replaceChildren(...slots)
+   resizeStrip()
+ }else mount(positions.get(current))
+ const i=positions.get(current)
+ const fraction=keep&&savedPosition?.tag===current?savedPosition.fraction:0
+ main.scrollLeft=-(stripStarts[i]+fraction)*stride
+}
+function trackPage(){
+ pending=0
+ if(!scrolling)return
+ const offset=Math.max(0,(1-main.scrollLeft)/stride)
+ let i=Math.min(tags.length-1,Math.floor(offset))
+ while(i>0&&stripStarts[i]>offset)i--
+ if(current===tags[i])return
+ mount(i)
+ updateControls(tags[i])
+ clearTimeout(hashTimer)
+ hashTimer=setTimeout(()=>history.replaceState(null,'',anchorFor(current)),160)
+}
+main.addEventListener('scroll',()=>{
+ if(scrolling&&!pending)pending=requestAnimationFrame(trackPage)
+})
+main.addEventListener('wheel',e=>{
+ if(!scrolling||e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>=Math.abs(e.deltaY))return
+ e.preventDefault()
+ main.scrollLeft-=e.deltaY*(e.deltaMode===1?32:e.deltaMode===2?stride:1)
+},{passive:false})
+function render(keep=false){
+ hideDate()
+ closeWord()
+ if(!tags.length)return
+ clearTimeout(hashTimer)
+ const [target,selected]=parseAnchor(location.hash)
+ const tag=keep===true&&current?current:book.has(target)?target:tags[0]
+ if(keep===true&&tag!==target)history.replaceState(null,'',anchorFor(tag))
+ updateControls(tag,selected)
+ main.classList.toggle('compare',mode===2)
+ if(strip.checked){
+   scrollToPage(keep===true)
+   if(keep!==true)showRhyme(selected)
+   return
+ }
+ if(scrolling){
+   savedPosition={tag:current,fraction:Math.max(0,stripOffset()-stripStarts[positions.get(current)])}
+ }
+ clearTimeout(warmTimer)
+ scrolling=false
+ slots=[];mounted.clear();stride=0
+ main.classList.remove('scroll')
+ main.removeAttribute('style')
+ if(mode===2)resizeStrip()
+ const show=narrow.matches||mode===2?[current]:tags.filter(t=>number(t)===number(current))
+ for(const t of leafCache.keys())if(number(t)!==number(current))leafCache.delete(t)
+ main.replaceChildren(...show.map(cachedLeaf))
+ for(const article of main.children){
+   if(article.id==='p'+current)article.setAttribute('aria-current','page')
+   else article.removeAttribute('aria-current')
+ }
+ if(keep!==true)showRhyme(selected)
+ window.scrollTo(0,0)
+}
+strip.onchange=()=>render(true)
+window.addEventListener('resize',resizeStrip)
+new ResizeObserver(resizeStrip).observe(document.querySelector('header'))
+grid.onchange=()=>document.body.classList.toggle('guides',grid.checked)
+modes.forEach((button,n)=>button.onclick=()=>{
+ if(mode===n)return
+ const switchInPlace=mode!==2&&n!==2
+ const y=window.scrollY
+ const offset=scrolling?stripOffset():0
+ mode=n
+ modes.forEach(b=>b.setAttribute('aria-pressed',b===button))
+ if(scrolling){
+   closeWord()
+   main.classList.toggle('compare',mode===2)
+   // 保留长卷的槽位和亚页偏移，不重新定位到页首。
+   for(const i of mounted)loadLeaf(i)
+   if(switchInPlace)mount(positions.get(current),true)
+   else resizeStrip(true,offset)
+   return
+ }
+ render(true)
+ if(switchInPlace)window.scrollTo(0,y)
+})
+function jumpVolume(index){
+ const option=volume.options[index]
+ if(option)go(tags.find(t=>part(t)===option.value))
+}
+volume.onchange=()=>jumpVolume(volume.selectedIndex)
+byId('prevVolume').onclick=()=>jumpVolume(volume.selectedIndex-1)
+byId('nextVolume').onclick=()=>jumpVolume(volume.selectedIndex+1)
+rhyme.onchange=()=>{
+ if(book.has(rhyme.value)) go(rhyme.value,rhyme.selectedIndex)
+}
+const leftSide=byId('leftSide'),rightSide=byId('rightSide')
+function pageCode(){
+ return leaf.value.trim().padStart(3,'0')
+}
+function updateSides(){
+ const code=pageCode()
+ leaf.setCustomValidity('')
+ for(const [btn,side] of [[leftSide,'L'],[rightSide,'R']]){
+   btn.disabled=!book.has(code+side)
+   btn.setAttribute('aria-pressed',current===code+side)
+ }
+}
+function jumpPage(side){
+ const code=pageCode()
+ const target=[side,'R','L','C'].map(s=>code+s).find(t=>book.has(t))
+ if(target){
+   leaf.blur()
+   go(target)
+ }else{
+   leaf.setCustomValidity('此頁無錄文，請輸入有收錄的頁碼（1–304）。')
+   leaf.reportValidity()
+ }
+}
+leaf.onfocus=()=>leaf.select()
+leaf.oninput=()=>{
+ leaf.value=leaf.value.normalize('NFKC').replace(/\D/g,'')
+ updateSides()
+}
+leaf.onkeydown=e=>{
+ if(e.key==='Enter')jumpPage(current.slice(-1))
+ if(e.key==='Escape'){leaf.value=String(number(current));updateSides();leaf.blur()}
+}
+// 按住半叶按钮时不让输入框提前失焦，键盘也能用 Tab 选择左右。
+for(const button of [leftSide,rightSide]){
+ button.onpointerdown=e=>{if(document.activeElement===leaf)e.preventDefault()}
+}
+leaf.parentElement.onfocusout=e=>{
+ if(leaf.parentElement.contains(e.relatedTarget))return
+ leaf.value=String(number(current))
+ updateSides()
+}
+leftSide.onclick=()=>jumpPage('L')
+rightSide.onclick=()=>jumpPage('R')
+
+// 选单固定在控件下方，长韵目表只在菜单内部滚动。
+const choices=byId('choices')
+const pickers=new Map()
+let opened=null, cursor=0
+function syncMenus(){
+ for(const [select,button] of pickers){
+   const label=select.selectedOptions[0]?.text||select.getAttribute('aria-label')
+   button.textContent=label
+   button.setAttribute('aria-label',select.getAttribute('aria-label')+' '+label)
+   button.disabled=select.disabled
+ }
+}
+function closeMenu(refocus=false){
+ if(!opened)return
+ const button=pickers.get(opened)
+ choices.hidden=true
+ button.setAttribute('aria-expanded','false')
+ opened=null
+ if(refocus)button.focus({preventScroll:true})
+}
+function moveCursor(i){
+ cursor=Math.max(0,Math.min(i,choices.children.length-1))
+ const option=choices.children[cursor]
+ choices.querySelector('.cursor')?.classList.remove('cursor')
+ option.classList.add('cursor')
+ choices.setAttribute('aria-activedescendant',option.id)
+ option.scrollIntoView({block:'nearest'})
+}
+function chooseOption(i){
+ const select=opened
+ closeMenu(true)
+ select.selectedIndex=i
+ select.onchange()
+ syncMenus()
+}
+// 以底本字頭字次計算。未定碼位的摹字另繪，不計入字型覆蓋率。
+const fontNotes={
+ song:['字頭 100%','字頭、割注均全。'],
+ twkai:['字頭 99.99%','文津補 2 個字頭、2 個割注字。'],
+ twsung:['字頭 99.99%','文津補 2 個字頭、2 個割注字。'],
+ jigmo:['字頭 100%','割注僅有一個間隔號由文津補足。'],
+ hei:['字頭 100%','思源黑體優先，遍黑體補字。合用時字頭、割注均全。'],
+ kai:['字頭 ≥99.99%','本機楷體優先。隨書花園字體可覆蓋 99.9921% 的字頭，其餘兩個字頭用摹形。']
+}
+function openMenu(select){
+ const same=select===opened
+ closeMenu()
+ if(same)return
+ opened=select
+ const button=pickers.get(select)
+ const rect=button.getBoundingClientRect()
+ button.setAttribute('aria-expanded','true')
+ choices.setAttribute('aria-label',select.getAttribute('aria-label'))
+ choices.replaceChildren(...Array.from(select.options,(opt,i)=>{
+   const item=document.createElement('div')
+   item.id='opt'+i
+   item.textContent=opt.dataset.label||opt.text
+   if(select===typeface){
+     const [label,detail]=fontNotes[opt.value]
+     item.append(el('small',label,'fontCoverage'))
+     item.title=detail+' 按底本已編碼字頭字次計，不含摹字。'
+     item.setAttribute('aria-description',item.title)
+   }
+   item.setAttribute('role','option')
+   item.setAttribute('aria-selected',opt.selected)
+   item.onclick=()=>chooseOption(i)
+   return item
+ }))
+ choices.hidden=false
+ choices.style.top=rect.bottom+6+'px'
+ choices.style.minWidth=rect.width+'px'
+ choices.style.maxHeight=Math.min(355,innerHeight-rect.bottom-16)+'px'
+ choices.style.left=Math.max(8,Math.min(rect.left,innerWidth-choices.offsetWidth-8))+'px'
+ choices.focus({preventScroll:true})
+ moveCursor(select.selectedIndex)
+ const selected=choices.children[cursor]
+ choices.scrollTop=selected.offsetTop-(choices.clientHeight-selected.offsetHeight)/2
+}
+for(const select of [volume,rhyme,typeface,when,region]){
+ const button=document.createElement('button')
+ button.className='choice'
+ button.id=select.id+'Button'
+ button.setAttribute('aria-haspopup','listbox')
+ button.setAttribute('aria-controls','choices')
+ button.setAttribute('aria-expanded','false')
+ button.title=select.title
+ button.onclick=()=>openMenu(select)
+ button.onkeydown=e=>{
+   if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();openMenu(select)}
+ }
+ select.hidden=true
+ select.after(button)
+ pickers.set(select,button)
+}
+choices.onkeydown=e=>{
+ const actions={
+   ArrowUp:()=>moveCursor(cursor-1),ArrowDown:()=>moveCursor(cursor+1),
+   Home:()=>moveCursor(0),End:()=>moveCursor(choices.children.length-1),
+   Enter:()=>chooseOption(cursor),' ':()=>chooseOption(cursor),Escape:()=>closeMenu(true)
+ }
+ if(e.key==='Tab'){closeMenu(true);return}
+ if(Object.hasOwn(actions,e.key)){e.preventDefault();actions[e.key]()}
+}
+document.addEventListener('pointerdown',e=>{
+ if(opened&&!choices.contains(e.target)&&e.target!==pickers.get(opened))closeMenu()
+})
+window.addEventListener('resize',()=>closeMenu())
+syncConversion()
+
+window.addEventListener('hashchange',render)
+narrow.addEventListener('change',()=>{if(!scrolling)render(true)})
+window.addEventListener('keydown',e=>{
+ if(document.querySelector('dialog[open]')||e.target.matches('input,select,#choices,.choice')||e.altKey||e.metaKey||e.ctrlKey)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight')e.preventDefault()
+ if(e.key==='ArrowLeft')next.click()
+ if(e.key==='ArrowRight')prev.click()
+})
+{lookup}
+{calendar}
+{search}
+render()
+</script>
+</body>
+</html>
