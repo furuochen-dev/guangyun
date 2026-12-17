@@ -8,7 +8,8 @@ from 构建 import page,layout,MARK,unpoint
 from 卷端 import start
 def plain(line):
     return re.sub(r'[][|○　#%]','',re.sub(MARK,'□',unpoint(line)))
-tags={p.stem for p in Path('书影').glob('*.jpg')}
+tags={row.split()[0] for row in Path('书影裁切.tsv').read_text().splitlines()[1:]}
+assert tags=={row.split()[0] for row in Path('书影版框.tsv').read_text().splitlines()[1:]}
 files={p.stem:p for folder in ('初排','录文') for p in Path(folder).glob('*.gy')}
 assert tags==set(files),(tags-set(files),set(files)-tags)
 expected=set()

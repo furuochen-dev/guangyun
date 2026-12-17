@@ -338,9 +338,7 @@ def page(path, body=None, index=None, prefixes=None, leaf=None):
 
 
 def article(tag, label, status, section=''):
-    scan = ''
-    if (ROOT/'书影'/f'{tag}.jpg').exists():
-        scan = f'<img src="书影/{tag}.jpg" alt="{label}書影">'
+    scan = f'<img alt="{label}書影">'
     return (f'<article id="p{tag}">{section}{scan}'
             f'<footer>靜嘉堂藏本　·　{label}　·　{status}</footer></article>')
 
@@ -358,7 +356,7 @@ def cover(tag):
             f'<div class="cover" role="img" aria-label="{label}">'
             f'<div class="slip">廣韻<span>{tone}</span><small>{number}</small></div>'
             '<div class="thread"><i></i><i></i><i></i><i></i></div>'
-            f'</div></section><img src="封面/{tag[:3]}.jpg" alt="{label}封面原圖">'
+            f'</div></section><img alt="{label}封面原圖">'
             f'<footer>靜嘉堂藏本　·　{label}　·　封面摹繪</footer></article>')
 
 
@@ -535,7 +533,7 @@ def build():
     book = read_book(files)
     check_circles(book)
     body = body_columns(files, book)
-    tags = set(files) | set(COVERS) | {p.stem for p in (ROOT/'书影').glob('*.jpg')}
+    tags = set(files) | set(COVERS)
     from 地区字形 import region_data, search_pairs
     rhymes, index, prefixes, chars, heads = [], {}, {}, set(), set()
     for row in (ROOT/'韵目.tsv').read_text().splitlines():
@@ -592,11 +590,23 @@ def build():
         v,title,tag,_=row
         order=index[int(v),title[:-1]][1]
         row.append(origins[f'{tag}~{order}'])
+    # 先在原始整页定位旧半叶，再扣除半叶的版框外留白。
+    crops={}
+    for row in (ROOT/'书影裁切.tsv').read_text().splitlines()[1:]:
+        tag,*values=row.split()
+        crops[tag]=tuple(map(float,values))
     frames={}
     for row in (ROOT/'书影版框.tsv').read_text().splitlines()[1:]:
         tag,*values=row.split()
         w,h,l,t,r,b=map(int,values)
-        frames[tag]=[round(100*x,4) for x in (w/(w-l-r),h/(h-t-b),-l/(w-l-r),-t/(h-t-b))]
+        width,height,x,y,cw,ch=crops[tag]
+        left,top=x+cw*l/w,y+ch*t/h
+        fw,fh=cw*(w-l-r)/w,ch*(h-t-b)/h
+        if not (0<=left<left+fw<=width and 0<=top<top+fh<=height):
+            raise ValueError(f'{tag} 書影裁切越界')
+        frames[tag]=[round(100*z,5) for z in (width/fw,height/fh,-left/fw,-top/fh)]
+    if set(frames)!=set(files) or set(crops)!=set(files):
+        raise ValueError('書影裁切、版框與錄文頁碼不一致')
     template=template.replace('{search}',(ROOT/'搜字.js').read_text(encoding='utf8'))
     template=template.replace('{headTraces}',json.dumps(head_traces,ensure_ascii=False))
     template=template.replace('{headColumns}',json.dumps(head_columns,ensure_ascii=False,separators=(',',':')))

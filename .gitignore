@@ -2,3 +2,5 @@ __pycache__/
 *.py[cod]
 .DS_Store
 /底本/SBL015.pdf
+/书影/*.jpg
+/封面/*.jpg

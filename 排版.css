@@ -252,6 +252,9 @@ header button:not(:disabled):hover,header label:hover,#pdf:hover{color:#902f1d}
 
 /* 书影与排印共用 section 及框高，外框之外的纸边在对照模式中保留。 */
 .facsimile{position:relative;overflow:hidden;height:126cqw;width:89cqw;margin:auto;background:#f7f4eb}
+.facsimile img[hidden]{display:none}
+.facsimile .scanRetry{position:absolute;inset:0;width:100%;color:#902f1d;font-size:clamp(15px,3cqw,26px)}
+article:not(.binding) .facsimile img{filter:grayscale(1)}
 .facsimile img{position:absolute;width:100%;height:100%;max-width:none}
 
 /* 大字在线查阅。浮窗独立滚动，不改变长卷宽度。 */

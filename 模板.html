@@ -467,6 +467,31 @@ function framed(content){
  section.append(frame)
  return section
 }
+// 左右半叶共用同一整页 URL。进入书影或对照模式才发起请求。
+function scanURL(t,width){
+ const file='SBL015_%E5%BB%A3%E9%9F%BB.pdf'
+ return 'https://upload.wikimedia.org/wikipedia/commons/thumb/7/7e/'+file+'/page'+number(t)+'-'+width+'px-'+file+'.jpg'
+}
+function loadScan(t,img){
+ const primary=scanURL(t,1920)
+ img.decoding='async'
+ img.loading='lazy'
+ img.onerror=()=>{
+   if(img.src===primary){
+     img.src=scanURL(t,1280)
+     return
+   }
+   img.hidden=true
+   const retry=el('button','書影載入失敗，點此重試','scanRetry')
+   retry.onclick=()=>{
+     retry.remove()
+     img.hidden=false
+     img.src=primary
+   }
+   img.after(retry)
+ }
+ img.src=primary
+}
 function cachedLeaf(t){
  let item=leafCache.get(t)
  if(!item){
@@ -480,7 +505,7 @@ function cachedLeaf(t){
    scan.className='facsimile'
    if(box)Object.assign(img.style,{width:box[0]+'%',height:box[1]+'%',left:box[2]+'%',top:box[3]+'%'})
    scan.append(img)
-   item={article,scan:framed(scan)}
+   item={article,img,scan:framed(scan)}
    leafCache.set(t,item)
  }
  const {article,scan}=item
@@ -498,7 +523,10 @@ function cachedLeaf(t){
    if(!item.print.parentNode)article.prepend(item.print)
  }
  if(mode===0)scan.remove()
- else if(!scan.parentNode)article.lastElementChild.before(scan)
+ else if(!scan.parentNode){
+   article.lastElementChild.before(scan)
+   if(!item.img.hasAttribute('src'))loadScan(t,item.img)
+ }
  return article
 }
 function loadLeaf(j){
