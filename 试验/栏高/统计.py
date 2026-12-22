@@ -13,7 +13,7 @@ B={t:max(27,*h) for t,h in H.items()}
 every=[(t,k) for t in pages for k in range(1,11)]
 body=[];ends=set()
 for v in '一二三四五':
- tags=[l.split()[0] for l in P('卷'+v+'/分页.txt').read_text().splitlines()]
+ tags=[l.split()[0] for l in P('校验/卷'+v+'/分页.txt').read_text().splitlines()]
  if v=='一':tags=[f'{i:03}{side}' for i in range(11,17) for side in 'RL']+tags
  body.extend((t,k) for t in tags for k in range(1,1+{'065R':5,'183R':2,'244R':7,'301R':6}.get(t,10)) if not pages[t][k-1].startswith('%'))
  ends.add(body[-1])

@@ -37,7 +37,7 @@
 </head>
 <body>
 <a class="skip" href="#reader">跳至正文</a>
-<header>
+<header id="readerBar">
 <div class="locate"><h1><a id="bookHome" href="#卷前-1封面" title="回到第一頁">廣韻<small>靜嘉堂藏本</small><span>.html</span></a></h1>
 <button id="showContents" aria-haspopup="dialog">目錄</button>
 <button id="openSearch" aria-haspopup="dialog" title="搜尋正文大字（/）">搜字</button>
@@ -54,7 +54,7 @@
 </div>
 </div>
 <div class="lettering">
-<select id="typeface" aria-label="排印字體"><option value="song">文津宋體</option><option value="twkai">全字庫正楷體</option><option value="twsung">全字庫正宋體</option><option value="jigmo">字雲 Jigmo</option><option value="hei" data-label="思源黑體＋遍黑體">黑體</option><option value="kai" data-label="原楷體＋花園">原楷體</option></select>
+<select id="typeface" aria-label="排印字體"><option value="song">文津宋體</option><option value="twkai">全字庫正楷體</option><option value="twsung">全字庫正宋體</option><option value="jigmo">字雲 Jigmo</option><option value="hei" data-label="思源黑體＋遍黑體">黑體</option><option value="kai" data-label="原楷體＋文津">原楷體</option></select>
 <label class="conversion" title="取消勾選即全用底本原字"><input id="convert" type="checkbox">轉換</label>
 <select id="when" aria-label="地區用字轉換時機" title="選擇滑鼠移到字上或移開時顯示地區用字">
 <option value="over">懸停時轉換</option>
@@ -78,8 +78,16 @@
 <a id="pdf" href="https://upload.wikimedia.org/wikipedia/commons/7/7e/SBL015_%E5%BB%A3%E9%9F%BB.pdf" title="開啟底本 PDF">PDF</a>
 <div class="turn"><button id="prev" aria-label="上一葉" title="上一葉（方向鍵 →）">上一葉</button><button id="next" aria-label="下一葉" title="下一葉（方向鍵 ←）">下一葉</button></div>
 <button id="downloadButton" aria-haspopup="dialog" aria-controls="downloads">下載</button>
+<button id="settingsButton" class="compactOnly" aria-label="閱讀設定" title="閱讀設定" aria-controls="readerSettings" aria-expanded="false">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M10 2h4l.5 2.3 1.7.7 2-1.3 2.1 2.1-1.3 2 .7 1.7L22 10v4l-2.3.5-.7 1.7 1.3 2-2.1 2.1-2-1.3-1.7.7L14 22h-4l-.5-2.3-1.7-.7-2 1.3-2.1-2.1 1.3-2-.7-1.7L2 14v-4l2.3-.5.7-1.7-1.3-2 2.1-2.1 2 1.3 1.7-.7Z"/><circle cx="12" cy="12" r="3.4"/></svg>
+</button>
 </nav>
+<div id="readerSettings" role="group" aria-label="閱讀設定" hidden>
+<div id="pageNav" role="group" aria-label="卷及韻目"></div>
+<div class="settingsActions"><button id="hideBar">收起頂欄</button></div>
+</div>
 </header>
+<button id="restoreBar" aria-label="顯示頂欄" aria-controls="readerBar" hidden>⌄</button>
 <div id="choices" role="listbox" tabindex="-1" hidden></div>
 <dialog id="downloads" aria-labelledby="downloadsTitle"><div>
 <form method="dialog"><h2 id="downloadsTitle">下載《廣韻》</h2><button aria-label="關閉下載" autofocus>關閉</button></form>
@@ -659,6 +667,7 @@ const names=['卷前','卷一 上平聲','卷二 下平聲','卷三 上聲','卷
 const book=new Map([...document.querySelectorAll('[data-tag]')].map(el=>[el.dataset.tag,el]))
 const tags=[...book.keys()]
 const rhymes=[["1", "\u4e00\u6771", "011R", 6, "010L"], ["1", "\u4e8c\u51ac", "016R", 7, "010L"], ["1", "\u4e09\u937e", "017R", 1, "010L"], ["1", "\u56db\u6c5f", "019R", 7, "010L"], ["1", "\u4e94\u652f", "020R", 8, "010L"], ["1", "\u516d\u8102", "025R", 10, "010L"], ["1", "\u4e03\u4e4b", "029R", 8, "010L"], ["1", "\u516b\u5fae", "031L", 7, "010L"], ["1", "\u4e5d\u9b5a", "033R", 5, "010L"], ["1", "\u5341\u865e", "036R", 3, "010L"], ["1", "\u5341\u4e00\u6a21", "040R", 7, "010L"], ["1", "\u5341\u4e8c\u9f4a", "043R", 8, "010L"], ["1", "\u5341\u4e09\u4f73", "046R", 10, "010L"], ["1", "\u5341\u56db\u7686", "047R", 3, "010L"], ["1", "\u5341\u4e94\u7070", "048R", 2, "010L"], ["1", "\u5341\u516d\u548d", "049R", 10, "010L"], ["1", "\u5341\u4e03\u771f", "050L", 4, "010L"], ["1", "\u5341\u516b\u8ac4", "053R", 7, "010L"], ["1", "\u5341\u4e5d\u81fb", "054R", 10, "011R"], ["1", "\u4e8c\u5341\u6587", "054L", 6, "011R"], ["1", "\u4e8c\u5341\u4e00\u6b23", "056R", 4, "011R"], ["1", "\u4e8c\u5341\u4e8c\u5143", "056L", 1, "011R"], ["1", "\u4e8c\u5341\u4e09\u9b42", "058R", 3, "011R"], ["1", "\u4e8c\u5341\u56db\u75d5", "060R", 5, "011R"], ["1", "\u4e8c\u5341\u4e94\u5bd2", "060R", 9, "011R"], ["1", "\u4e8c\u5341\u516d\u6853", "061L", 7, "011R"], ["1", "\u4e8c\u5341\u4e03\u522a", "063L", 5, "011R"], ["1", "\u4e8c\u5341\u516b\u5c71", "064L", 2, "011R"], ["2", "\u4e00\u5148", "073R", 7, "072L"], ["2", "\u4e8c\u4ed9", "075R", 10, "072L"], ["2", "\u4e09\u856d", "078L", 9, "072L"], ["2", "\u56db\u5bb5", "080R", 8, "072L"], ["2", "\u4e94\u80b4", "082L", 9, "072L"], ["2", "\u516d\u8c6a", "084R", 9, "072L"], ["2", "\u4e03\u6b4c", "086L", 1, "072L"], ["2", "\u516b\u6208", "087L", 10, "072L"], ["2", "\u4e5d\u9ebb", "089R", 8, "072L"], ["2", "\u5341\u967d", "092R", 2, "072L"], ["2", "\u5341\u4e00\u5510", "096R", 4, "072L"], ["2", "\u5341\u4e8c\u5e9a", "098L", 10, "072L"], ["2", "\u5341\u4e09\u8015", "100L", 9, "072L"], ["2", "\u5341\u56db\u6e05", "102R", 3, "072L"], ["2", "\u5341\u4e94\u9752", "103L", 6, "072L"], ["2", "\u5341\u516d\u84b8", "106R", 5, "072L"], ["2", "\u5341\u4e03\u767b", "107R", 10, "072L"], ["2", "\u5341\u516b\u5c24", "108R", 6, "072L"], ["2", "\u5341\u4e5d\u4faf", "113R", 2, "073R"], ["2", "\u4e8c\u5341\u5e7d", "114L", 9, "073R"], ["2", "\u4e8c\u5341\u4e00\u4fb5", "115R", 8, "073R"], ["2", "\u4e8c\u5341\u4e8c\u8983", "117L", 2, "073R"], ["2", "\u4e8c\u5341\u4e09\u8ac7", "118L", 7, "073R"], ["2", "\u4e8c\u5341\u56db\u9e7d", "119L", 3, "073R"], ["2", "\u4e8c\u5341\u4e94\u6dfb", "121R", 8, "073R"], ["2", "\u4e8c\u5341\u516d\u54b8", "121L", 6, "073R"], ["2", "\u4e8c\u5341\u4e03\u929c", "122R", 9, "073R"], ["2", "\u4e8c\u5341\u516b\u56b4", "122L", 5, "073R"], ["2", "\u4e8c\u5341\u4e5d\u51e1", "122L", 8, "073R"], ["3", "\u4e00\u8463", "131L", 10, "130L"], ["3", "\u4e8c\u816b", "132L", 8, "130L"], ["3", "\u4e09\u8b1b", "134R", 2, "130L"], ["3", "\u56db\u7d19", "134R", 7, "130L"], ["3", "\u4e94\u65e8", "137L", 3, "130L"], ["3", "\u516d\u6b62", "139R", 9, "130L"], ["3", "\u4e03\u5c3e", "141R", 8, "130L"], ["3", "\u516b\u8a9e", "142R", 2, "130L"], ["3", "\u4e5d\u9e8c", "143L", 10, "130L"], ["3", "\u5341\u59e5", "146R", 6, "130L"], ["3", "\u5341\u4e00\u85ba", "148R", 3, "130L"], ["3", "\u5341\u4e8c\u87f9", "149R", 6, "130L"], ["3", "\u5341\u4e09\u99ed", "149L", 6, "130L"], ["3", "\u5341\u56db\u8cc4", "149L", 9, "130L"], ["3", "\u5341\u4e94\u6d77", "150L", 8, "130L"], ["3", "\u5341\u516d\u8eeb", "151L", 2, "130L"], ["3", "\u5341\u4e03\u6e96", "152L", 6, "130L"], ["3", "\u5341\u516b\u543b", "153R", 8, "130L"], ["3", "\u5341\u4e5d\u96b1", "153L", 7, "131R"], ["3", "\u4e8c\u5341\u962e", "154R", 4, "131R"], ["3", "\u4e8c\u5341\u4e00\u6df7", "155R", 1, "131R"], ["3", "\u4e8c\u5341\u4e8c\u5f88", "155L", 7, "131R"], ["3", "\u4e8c\u5341\u4e09\u65f1", "155L", 9, "131R"], ["3", "\u4e8c\u5341\u56db\u7de9", "156L", 2, "131R"], ["3", "\u4e8c\u5341\u4e94\u6f78", "157R", 7, "131R"], ["3", "\u4e8c\u5341\u516d\u7522", "157L", 4, "131R"], ["3", "\u4e8c\u5341\u4e03\u9291", "158R", 3, "131R"], ["3", "\u4e8c\u5341\u516b\u736e", "159R", 5, "131R"], ["3", "\u4e8c\u5341\u4e5d\u7be0", "161L", 6, "131R"], ["3", "\u4e09\u5341\u5c0f", "162L", 2, "131R"], ["3", "\u4e09\u5341\u4e00\u5de7", "163L", 7, "131R"], ["3", "\u4e09\u5341\u4e8c\u6667", "164L", 3, "131R"], ["3", "\u4e09\u5341\u4e09\u54ff", "166R", 2, "131R"], ["3", "\u4e09\u5341\u56db\u679c", "166L", 6, "131R"], ["3", "\u4e09\u5341\u4e94\u99ac", "167L", 6, "131R"], ["3", "\u4e09\u5341\u516d\u990a", "169R", 4, "131R"], ["3", "\u4e09\u5341\u4e03\u8569", "170L", 7, "131R"], ["3", "\u4e09\u5341\u516b\u6897", "171L", 9, "131R"], ["3", "\u4e09\u5341\u4e5d\u803f", "172L", 6, "131L"], ["3", "\u56db\u5341\u975c", "172L", 10, "131L"], ["3", "\u56db\u5341\u4e00\u8fe5", "173L", 4, "131L"], ["3", "\u56db\u5341\u4e8c\u62ef", "174R", 9, "131L"], ["3", "\u56db\u5341\u4e09\u7b49", "174L", 1, "131L"], ["3", "\u56db\u5341\u56db\u6709", "174L", 3, "131L"], ["3", "\u56db\u5341\u4e94\u539a", "176L", 4, "131L"], ["3", "\u56db\u5341\u516d\u9edd", "177L", 10, "131L"], ["3", "\u56db\u5341\u4e03\u5bd1", "178R", 3, "131L"], ["3", "\u56db\u5341\u516b\u611f", "179R", 4, "131L"], ["3", "\u56db\u5341\u4e5d\u6562", "180R", 5, "131L"], ["3", "\u4e94\u5341\u7430", "180L", 6, "131L"], ["3", "\u4e94\u5341\u4e00\u5fdd", "181L", 8, "131L"], ["3", "\u4e94\u5341\u4e8c\u513c", "182R", 4, "131L"], ["3", "\u4e94\u5341\u4e09\u8c4f", "182R", 6, "131L"], ["3", "\u4e94\u5341\u56db\u6abb", "182L", 4, "131L"], ["3", "\u4e94\u5341\u4e94\u8303", "182L", 8, "131L"], ["4", "\u4e00\u9001", "192R", 2, "190L"], ["4", "\u4e8c\u5b8b", "193R", 5, "190L"], ["4", "\u4e09\u7528", "193R", 8, "190L"], ["4", "\u56db\u7d73", "193L", 7, "190L"], ["4", "\u4e94\u5bd8", "194R", 3, "190L"], ["4", "\u516d\u81f3", "195L", 10, "190L"], ["4", "\u4e03\u5fd7", "199R", 6, "190L"], ["4", "\u516b\u672a", "200R", 9, "190L"], ["4", "\u4e5d\u5fa1", "201L", 8, "190L"], ["4", "\u5341\u9047", "203R", 1, "190L"], ["4", "\u5341\u4e00\u66ae", "204L", 2, "190L"], ["4", "\u5341\u4e8c\u973d", "206R", 8, "190L"], ["4", "\u5341\u4e09\u796d", "208L", 2, "190L"], ["4", "\u5341\u56db\u6cf0", "210L", 9, "190L"], ["4", "\u5341\u4e94\u5366", "212L", 5, "190L"], ["4", "\u5341\u516d\u602a", "213R", 8, "190L"], ["4", "\u5341\u4e03\u592c", "214R", 7, "190L"], ["4", "\u5341\u516b\u968a", "214L", 5, "190L"], ["4", "\u5341\u4e5d\u4ee3", "215L", 7, "191R"], ["4", "\u4e8c\u5341\u5ee2", "216L", 3, "191R"], ["4", "\u4e8c\u5341\u4e00\u9707", "216L", 9, "191R"], ["4", "\u4e8c\u5341\u4e8c\u7a15", "218R", 8, "191R"], ["4", "\u4e8c\u5341\u4e09\u554f", "218L", 8, "191R"], ["4", "\u4e8c\u5341\u56db\u712e", "219L", 2, "191R"], ["4", "\u4e8c\u5341\u4e94\u9858", "219L", 6, "191R"], ["4", "\u4e8c\u5341\u516d\u6141", "220L", 2, "191R"], ["4", "\u4e8c\u5341\u4e03\u6068", "221R", 4, "191R"], ["4", "\u4e8c\u5341\u516b\u7ff0", "221R", 6, "191R"], ["4", "\u4e8c\u5341\u4e5d\u63db", "222R", 8, "191R"], ["4", "\u4e09\u5341\u8aeb", "223R", 10, "191R"], ["4", "\u4e09\u5341\u4e00\u8947", "224R", 1, "191R"], ["4", "\u4e09\u5341\u4e8c\u9730", "224R", 5, "191R"], ["4", "\u4e09\u5341\u4e09\u7dda", "225L", 3, "191R"], ["4", "\u4e09\u5341\u56db\u562f", "227R", 5, "191R"], ["4", "\u4e09\u5341\u4e94\u7b11", "227L", 6, "191R"], ["4", "\u4e09\u5341\u516d\u6548", "228L", 4, "191R"], ["4", "\u4e09\u5341\u4e03\u53f7", "229L", 1, "191R"], ["4", "\u4e09\u5341\u516b\u7b87", "230L", 3, "191R"], ["4", "\u4e09\u5341\u4e5d\u904e", "231R", 2, "191L"], ["4", "\u56db\u5341\u79a1", "231L", 5, "191L"], ["4", "\u56db\u5341\u4e00\u6f3e", "233R", 6, "191L"], ["4", "\u56db\u5341\u4e8c\u5b95", "234L", 5, "191L"], ["4", "\u56db\u5341\u4e09\u6620", "235R", 10, "191L"], ["4", "\u56db\u5341\u56db\u8acd", "236R", 5, "191L"], ["4", "\u56db\u5341\u4e94\u52c1", "236R", 7, "191L"], ["4", "\u56db\u5341\u516d\u5f91", "236L", 9, "191L"], ["4", "\u56db\u5341\u4e03\u8b49", "237R", 9, "191L"], ["4", "\u56db\u5341\u516b\u5d9d", "237L", 8, "191L"], ["4", "\u56db\u5341\u4e5d\u5ba5", "238R", 6, "191L"], ["4", "\u4e94\u5341\u5019", "239L", 6, "191L"], ["4", "\u4e94\u5341\u4e00\u5e7c", "241R", 4, "191L"], ["4", "\u4e94\u5341\u4e8c\u6c81", "241R", 6, "191L"], ["4", "\u4e94\u5341\u4e09\u52d8", "241L", 8, "191L"], ["4", "\u4e94\u5341\u56db\u95de", "242R", 8, "191L"], ["4", "\u4e94\u5341\u4e94\u8c54", "242L", 6, "191L"], ["4", "\u4e94\u5341\u516d\u3b87", "243R", 5, "191L"], ["4", "\u4e94\u5341\u4e03\u91c5", "243L", 1, "191L"], ["4", "\u4e94\u5341\u516b\u9677", "243L", 3, "191L"], ["4", "\u4e94\u5341\u4e5d\u9451", "243L", 7, "192R"], ["4", "\u516d\u5341\u68b5", "244R", 3, "192R"], ["5", "\u4e00\u5c4b", "252R", 9, "251L"], ["5", "\u4e8c\u6c83", "257L", 8, "251L"], ["5", "\u4e09\u71ed", "258L", 2, "251L"], ["5", "\u56db\u89ba", "260R", 1, "251L"], ["5", "\u4e94\u8cea", "261L", 10, "251L"], ["5", "\u516d\u8853", "264L", 3, "251L"], ["5", "\u4e03\u6adb", "265R", 9, "251L"], ["5", "\u516b\u7269", "265L", 2, "251L"], ["5", "\u4e5d\u8fc4", "266L", 1, "251L"], ["5", "\u5341\u6708", "266L", 6, "251L"], ["5", "\u5341\u4e00\u6c92", "267L", 9, "251L"], ["5", "\u5341\u4e8c\u66f7", "269R", 10, "251L"], ["5", "\u5341\u4e09\u672b", "270L", 1, "251L"], ["5", "\u5341\u56db\u9ee0", "271L", 10, "251L"], ["5", "\u5341\u4e94\u938b", "273R", 1, "251L"], ["5", "\u5341\u516d\u5c51", "273L", 5, "251L"], ["5", "\u5341\u4e03\u859b", "276R", 5, "251L"], ["5", "\u5341\u516b\u85e5", "278L", 1, "251L"], ["5", "\u5341\u4e5d\u9438", "280R", 6, "252R"], ["5", "\u4e8c\u5341\u964c", "282L", 10, "252R"], ["5", "\u4e8c\u5341\u4e00\u9ea5", "284L", 4, "252R"], ["5", "\u4e8c\u5341\u4e8c\u6614", "286R", 4, "252R"], ["5", "\u4e8c\u5341\u4e09\u932b", "288R", 4, "252R"], ["5", "\u4e8c\u5341\u56db\u8077", "290R", 6, "252R"], ["5", "\u4e8c\u5341\u4e94\u5fb7", "292L", 2, "252R"], ["5", "\u4e8c\u5341\u516d\u7ddd", "293L", 3, "252R"], ["5", "\u4e8c\u5341\u4e03\u5408", "295R", 3, "252R"], ["5", "\u4e8c\u5341\u516b\u76cd", "296R", 9, "252R"], ["5", "\u4e8c\u5341\u4e5d\u8449", "297R", 4, "252R"], ["5", "\u4e09\u5341\u6017", "298L", 1, "252R"], ["5", "\u4e09\u5341\u4e00\u6d3d", "299R", 10, "252R"], ["5", "\u4e09\u5341\u4e8c\u72ce", "300R", 5, "252R"], ["5", "\u4e09\u5341\u4e09\u696d", "300L", 3, "252R"], ["5", "\u4e09\u5341\u56db\u4e4f", "301R", 4, "252R"]]
+const compactBar=matchMedia('(max-width:960px)')
 const narrow=matchMedia('(max-width:800px)')
 const main=document.querySelector('main')
 const typeface=byId('typeface')
@@ -679,7 +688,7 @@ function registerPlanWeb(){
      for(let n=first;n<=last;n++){
        const hex=n.toString(16)
        const url=root+'PlangothicP'+part+'-400-'+hex.padStart(4,'0')+'00.woff2'
-       document.fonts.add(new FontFace('PlanWeb'+part,'url("'+url+'")',{unicodeRange:'U+'+hex+'??',display:'swap'}))
+       document.fonts.add(new FontFace('PlangothicP'+part,'url("'+url+'")',{unicodeRange:'U+'+hex+'??',display:'swap'}))
      }
    }
  })
@@ -1326,7 +1335,7 @@ let opened=null, cursor=0
 function syncMenus(){
  for(const [select,button] of pickers){
    const label=select.selectedOptions[0]?.text||select.getAttribute('aria-label')
-   button.textContent=label
+   button.textContent=compactBar.matches&&select===volume?label.split(' ')[0]:label
    button.setAttribute('aria-label',select.getAttribute('aria-label')+' '+label)
    button.disabled=select.disabled
  }
@@ -1361,7 +1370,7 @@ const fontNotes={
  twsung:['字頭 99.99%','文津補 2 個字頭、2 個割注字。'],
  jigmo:['字頭 100%','割注僅有一個間隔號由文津補足。'],
  hei:['字頭 100%','思源黑體優先，遍黑體補字。合用時字頭、割注均全。'],
- kai:['字頭 ≥99.99%','本機楷體優先。隨書花園字體可覆蓋 99.9921% 的字頭，其餘兩個字頭用摹形。']
+ kai:['字頭 100%','本機楷體優先，缺字由文津宋體補足。']
 }
 function openMenu(select){
  const same=select===opened
@@ -1388,9 +1397,11 @@ function openMenu(select){
    return item
  }))
  choices.hidden=false
- choices.style.top=rect.bottom+6+'px'
+ const above=innerHeight-rect.bottom<150&&rect.top>innerHeight-rect.bottom
+ choices.style.top=above?'auto':rect.bottom+6+'px'
+ choices.style.bottom=above?innerHeight-rect.top+6+'px':'auto'
  choices.style.minWidth=rect.width+'px'
- choices.style.maxHeight=Math.min(355,innerHeight-rect.bottom-16)+'px'
+ choices.style.maxHeight=Math.min(355,(above?rect.top:innerHeight-rect.bottom)-16)+'px'
  choices.style.left=Math.max(8,Math.min(rect.left,innerWidth-choices.offsetWidth-8))+'px'
  choices.focus({preventScroll:true})
  moveCursor(select.selectedIndex)
@@ -1425,6 +1436,63 @@ choices.onkeydown=e=>{
 document.addEventListener('pointerdown',e=>{
  if(opened&&!choices.contains(e.target)&&e.target!==pickers.get(opened))closeMenu()
 })
+
+// 窄屏复用原控件及其事件；回到桌面时按原顺序放回。
+const readerBar=byId('readerBar'),settings=byId('readerSettings'),gear=byId('settingsButton')
+const pageNav=byId('pageNav'),restoreBar=byId('restoreBar')
+const narrowBar=matchMedia('(max-width:619px)')
+const turnButtons=readerBar.querySelector('.turn')
+const actions=settings.querySelector('.settingsActions')
+const mobileMoves=[
+ [gear,readerBar.querySelector('.locate')],
+ [readerBar.querySelector('.volumeNav'),pageNav],
+ [byId('rhymeButton'),pageNav],
+ [readerBar.querySelector('.pagebox'),turnButtons,prev],
+ [readerBar.querySelector('.toggles'),settings,actions],
+ [readerBar.querySelector('.lettering'),settings,actions],
+ [byId('pdf'),actions],
+ [byId('downloadButton'),actions]
+].map(([node,target,before=null])=>{
+ const home=document.createComment('原位')
+ node.before(home)
+ return {node,target,before,home}
+})
+function toggleSettings(show){
+ closeMenu()
+ settings.hidden=!show
+ gear.setAttribute('aria-expanded',String(show))
+}
+function setReadingOnly(on){
+ toggleSettings(false)
+ const restoreFocus=!on&&document.activeElement===restoreBar
+ readerBar.hidden=on
+ restoreBar.hidden=!on
+ if(restoreFocus)gear.focus({preventScroll:true})
+}
+function arrangeBar(){
+ setReadingOnly(false)
+ if(compactBar.matches&&!narrowBar.matches)turnButtons.before(pageNav)
+ else settings.prepend(pageNav)
+ for(const {node,target,before,home} of mobileMoves){
+   if(compactBar.matches)target.insertBefore(node,before)
+   else home.after(node)
+ }
+ syncMenus()
+}
+compactBar.addEventListener('change',arrangeBar)
+narrowBar.addEventListener('change',arrangeBar)
+arrangeBar()
+gear.onclick=()=>toggleSettings(settings.hidden)
+byId('hideBar').onclick=()=>{setReadingOnly(true);restoreBar.focus({preventScroll:true})}
+restoreBar.onclick=()=>setReadingOnly(false)
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||opened)return
+ if(readerBar.hidden)setReadingOnly(false)
+ else if(!settings.hidden){toggleSettings(false);gear.focus()}
+},true)
+document.addEventListener('pointerdown',e=>{
+ if(!settings.hidden&&!settings.contains(e.target)&&!gear.contains(e.target)&&!choices.contains(e.target))toggleSettings(false)
+},true)
 window.addEventListener('resize',()=>closeMenu())
 syncConversion()
 

@@ -23,6 +23,10 @@ func runTest(){
      chooseOption(i)
      const family=getComputedStyle(first).fontFamily.split(',')[0]
      if(opt.value==='hei')check(getComputedStyle(first).fontFamily.replaceAll(' ','').startsWith('SourceHanSansSC,PlangothicP1,PlangothicP2'),'黑體次序')
+     if(opt.value==='kai'){
+       check(getComputedStyle(first).fontFamily.replaceAll(' ','').includes('WenJinP0,WenJinP2,WenJinP3'),'文津補字')
+       check(choices.textContent.includes('原楷體＋文津'),'原楷體說明')
+     }
      log.push(family)
      window.fontTest='pending '+log.join(' ')
      check(document.documentElement.scrollWidth<=innerWidth,'頂欄溢出 '+family)

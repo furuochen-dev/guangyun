@@ -1,4 +1,4 @@
-"""只读测试，无需网络。"""
+"""只读测试，参考 https://ctext.org/text.pl?node=288031&if=gb 的東韵，离线运行。"""
 import csv
 import sys
 from pathlib import Path

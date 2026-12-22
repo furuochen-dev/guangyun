@@ -2,10 +2,10 @@
 import re
 from collections import Counter
 from pathlib import Path
-import 批排 as g
+from 校验.参考正文 import num, source
 from 录文格式 import read_gy,read_book
 from 构建 import page,layout,MARK,unpoint
-from 卷端 import start
+start={'073R':6,'131L':9,'192R':1,'252R':8}
 def plain(line):
     return re.sub(r'[][|○　#%]','',re.sub(MARK,'□',unpoint(line)))
 tags={row.split()[0] for row in Path('书影裁切.tsv').read_text().splitlines()[1:]}
@@ -41,7 +41,7 @@ for v,n,t in index:
 from 校次 import changes,restore
 for t,k in changes(12).keys() | changes(13).keys():
     texts[t][k-1]=restore(t,k,texts[t][k-1],11)
-neighbor_dir=Path('二校/邻栏')
+neighbor_dir=Path('校验/邻栏')
 neighbor_reviews=set()
 original=[tuple(row.split()[:2]) for row in (neighbor_dir/'原提示.tsv').read_text().splitlines()]
 for row in (neighbor_dir/'裁定.tsv').read_text().splitlines()[1:]:
@@ -52,48 +52,48 @@ for row in (neighbor_dir/'裁定.tsv').read_text().splitlines()[1:]:
     neighbor_reviews.add((t,k))
 assert len(neighbor_reviews)==len(original) and neighbor_reviews==set(original)
 # 按校记还原参考本文字，再查重漏。保留排印稿的实际字数。
-from 分栏 import corrections
+corrections=changes(2)
 for key in set().union(*(changes(n) for n in range(3,12))):
     tag,k=key
     texts[tag][k-1]=restore(tag,k,read_gy(files[tag])[k],2)
-for row in Path('十二校/校改.tsv').read_text().splitlines()[1:]:
+for row in Path('校验/十二校.tsv').read_text().splitlines()[1:]:
     t,k,_,_,note=row.split('\t')
     uncertain.append((t,k,'他本拟补' if (t,k) in [('123R','5'),('304R','1')] else '据他本补',note))
-for row in Path('三校/存疑.tsv').read_text().splitlines()[1:]:
+for row in Path('校验/存疑.tsv').read_text().splitlines()[1:]:
     t,k,kind,note=row.split('\t')
     assert t in files and 1<=int(k)<=10
     uncertain.append((t,k,kind,note))
 for (tag,k),(old,new) in corrections.items():
     assert texts[tag][k-1]==new,(tag,k,new)
     texts[tag][k-1]=old
-for entry in Path('补录/据影校字.tsv').read_text().splitlines():
+for entry in Path('校验/据影校字.tsv').read_text().splitlines():
     tag,colnum,old,new=entry.split('\t')
     j=int(colnum)-1
     assert texts[tag][j].count(new)==1,(tag,colnum,new)
     texts[tag][j]=texts[tag][j].replace(new,old)
 # 逐一验证页界校记，使用实际排印文字，与还原后的参考正文分开。
 page_reviews={}
-for row in Path('二校/页界/裁定.tsv').read_text().splitlines()[1:]:
+for row in Path('校验/页界/裁定.tsv').read_text().splitlines()[1:]:
     t,u,tail,head,decision,note=row.split('\t')
     assert t not in page_reviews and decision in ('保留','移页','校字','存疑','字头待核'),row
     page_reviews[t]=(u,tail,head,decision,note)
 status=Counter()
 for v in range(1,6):
-    g.setup(v)
+    volume=Path('校验','卷'+num(v))
     parts=[]
-    table=[l.split() for l in (g.D/'分页.txt').read_text().splitlines()]
+    table=[l.split() for l in (volume/'分页.txt').read_text().splitlines()]
     for i,(tag,*_) in enumerate(table):
         lines=texts[tag][start.get(tag,0):]
         if tag in ('065R','183R','244R','301R'):lines=lines[:{'065R':5,'183R':2,'244R':7,'301R':6}[tag]]
         parts.extend(lines)
-    ref=g.S
+    ref=source(v)
     if v==4:
         old=ref[27050:27117]
         assert old.startswith('切虥') and old.endswith('牛馬病')
         ref=ref[:27050]+'切羼羊相閒也㬄赤也丑晏切二㾺牛馬病'+ref[27117:]
     if v==1: ref=ref[:-4]+'𡎻門聚' if ref.endswith('𡎻𡎻門聚') else ref
     assert plain(''.join(parts))==ref,(v,len(plain(''.join(parts))),len(ref))
-    for line in (g.D/'栏界.tsv').read_text().splitlines():
+    for line in (volume/'栏界.tsv').read_text().splitlines():
         t,k,a,b,w,h,s,state=line.split()
         if state=='邻栏短串' and (t,k) in neighbor_reviews:
             state='邻栏已核'

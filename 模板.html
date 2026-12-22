@@ -37,7 +37,7 @@
 </head>
 <body>
 <a class="skip" href="#reader">跳至正文</a>
-<header>
+<header id="readerBar">
 <div class="locate"><h1><a id="bookHome" href="#卷前-1封面" title="回到第一頁">廣韻<small>靜嘉堂藏本</small><span>.html</span></a></h1>
 <button id="showContents" aria-haspopup="dialog">目錄</button>
 <button id="openSearch" aria-haspopup="dialog" title="搜尋正文大字（/）">搜字</button>
@@ -54,7 +54,7 @@
 </div>
 </div>
 <div class="lettering">
-<select id="typeface" aria-label="排印字體"><option value="song">文津宋體</option><option value="twkai">全字庫正楷體</option><option value="twsung">全字庫正宋體</option><option value="jigmo">字雲 Jigmo</option><option value="hei" data-label="思源黑體＋遍黑體">黑體</option><option value="kai" data-label="原楷體＋花園">原楷體</option></select>
+<select id="typeface" aria-label="排印字體"><option value="song">文津宋體</option><option value="twkai">全字庫正楷體</option><option value="twsung">全字庫正宋體</option><option value="jigmo">字雲 Jigmo</option><option value="hei" data-label="思源黑體＋遍黑體">黑體</option><option value="kai" data-label="原楷體＋文津">原楷體</option></select>
 <label class="conversion" title="取消勾選即全用底本原字"><input id="convert" type="checkbox">轉換</label>
 <select id="when" aria-label="地區用字轉換時機" title="選擇滑鼠移到字上或移開時顯示地區用字">
 <option value="over">懸停時轉換</option>
@@ -78,8 +78,16 @@
 <a id="pdf" href="https://upload.wikimedia.org/wikipedia/commons/7/7e/SBL015_%E5%BB%A3%E9%9F%BB.pdf" title="開啟底本 PDF">PDF</a>
 <div class="turn"><button id="prev" aria-label="上一葉" title="上一葉（方向鍵 →）">上一葉</button><button id="next" aria-label="下一葉" title="下一葉（方向鍵 ←）">下一葉</button></div>
 <button id="downloadButton" aria-haspopup="dialog" aria-controls="downloads">下載</button>
+<button id="settingsButton" class="compactOnly" aria-label="閱讀設定" title="閱讀設定" aria-controls="readerSettings" aria-expanded="false">
+<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"><path d="M10 2h4l.5 2.3 1.7.7 2-1.3 2.1 2.1-1.3 2 .7 1.7L22 10v4l-2.3.5-.7 1.7 1.3 2-2.1 2.1-2-1.3-1.7.7L14 22h-4l-.5-2.3-1.7-.7-2 1.3-2.1-2.1 1.3-2-.7-1.7L2 14v-4l2.3-.5.7-1.7-1.3-2 2.1-2.1 2 1.3 1.7-.7Z"/><circle cx="12" cy="12" r="3.4"/></svg>
+</button>
 </nav>
+<div id="readerSettings" role="group" aria-label="閱讀設定" hidden>
+<div id="pageNav" role="group" aria-label="卷及韻目"></div>
+<div class="settingsActions"><button id="hideBar">收起頂欄</button></div>
+</div>
 </header>
+<button id="restoreBar" aria-label="顯示頂欄" aria-controls="readerBar" hidden>⌄</button>
 <div id="choices" role="listbox" tabindex="-1" hidden></div>
 <dialog id="downloads" aria-labelledby="downloadsTitle"><div>
 <form method="dialog"><h2 id="downloadsTitle">下載《廣韻》</h2><button aria-label="關閉下載" autofocus>關閉</button></form>
@@ -112,6 +120,7 @@ const names=['卷前','卷一 上平聲','卷二 下平聲','卷三 上聲','卷
 const book=new Map([...document.querySelectorAll('[data-tag]')].map(el=>[el.dataset.tag,el]))
 const tags=[...book.keys()]
 const rhymes={rhymes}
+const compactBar=matchMedia('(max-width:960px)')
 const narrow=matchMedia('(max-width:800px)')
 const main=document.querySelector('main')
 const typeface=byId('typeface')
@@ -132,7 +141,7 @@ function registerPlanWeb(){
      for(let n=first;n<=last;n++){
        const hex=n.toString(16)
        const url=root+'PlangothicP'+part+'-400-'+hex.padStart(4,'0')+'00.woff2'
-       document.fonts.add(new FontFace('PlanWeb'+part,'url("'+url+'")',{unicodeRange:'U+'+hex+'??',display:'swap'}))
+       document.fonts.add(new FontFace('PlangothicP'+part,'url("'+url+'")',{unicodeRange:'U+'+hex+'??',display:'swap'}))
      }
    }
  })
@@ -779,7 +788,7 @@ let opened=null, cursor=0
 function syncMenus(){
  for(const [select,button] of pickers){
    const label=select.selectedOptions[0]?.text||select.getAttribute('aria-label')
-   button.textContent=label
+   button.textContent=compactBar.matches&&select===volume?label.split(' ')[0]:label
    button.setAttribute('aria-label',select.getAttribute('aria-label')+' '+label)
    button.disabled=select.disabled
  }
@@ -814,7 +823,7 @@ const fontNotes={
  twsung:['字頭 99.99%','文津補 2 個字頭、2 個割注字。'],
  jigmo:['字頭 100%','割注僅有一個間隔號由文津補足。'],
  hei:['字頭 100%','思源黑體優先，遍黑體補字。合用時字頭、割注均全。'],
- kai:['字頭 ≥99.99%','本機楷體優先。隨書花園字體可覆蓋 99.9921% 的字頭，其餘兩個字頭用摹形。']
+ kai:['字頭 100%','本機楷體優先，缺字由文津宋體補足。']
 }
 function openMenu(select){
  const same=select===opened
@@ -841,9 +850,11 @@ function openMenu(select){
    return item
  }))
  choices.hidden=false
- choices.style.top=rect.bottom+6+'px'
+ const above=innerHeight-rect.bottom<150&&rect.top>innerHeight-rect.bottom
+ choices.style.top=above?'auto':rect.bottom+6+'px'
+ choices.style.bottom=above?innerHeight-rect.top+6+'px':'auto'
  choices.style.minWidth=rect.width+'px'
- choices.style.maxHeight=Math.min(355,innerHeight-rect.bottom-16)+'px'
+ choices.style.maxHeight=Math.min(355,(above?rect.top:innerHeight-rect.bottom)-16)+'px'
  choices.style.left=Math.max(8,Math.min(rect.left,innerWidth-choices.offsetWidth-8))+'px'
  choices.focus({preventScroll:true})
  moveCursor(select.selectedIndex)
@@ -878,6 +889,63 @@ choices.onkeydown=e=>{
 document.addEventListener('pointerdown',e=>{
  if(opened&&!choices.contains(e.target)&&e.target!==pickers.get(opened))closeMenu()
 })
+
+// 窄屏复用原控件及其事件；回到桌面时按原顺序放回。
+const readerBar=byId('readerBar'),settings=byId('readerSettings'),gear=byId('settingsButton')
+const pageNav=byId('pageNav'),restoreBar=byId('restoreBar')
+const narrowBar=matchMedia('(max-width:619px)')
+const turnButtons=readerBar.querySelector('.turn')
+const actions=settings.querySelector('.settingsActions')
+const mobileMoves=[
+ [gear,readerBar.querySelector('.locate')],
+ [readerBar.querySelector('.volumeNav'),pageNav],
+ [byId('rhymeButton'),pageNav],
+ [readerBar.querySelector('.pagebox'),turnButtons,prev],
+ [readerBar.querySelector('.toggles'),settings,actions],
+ [readerBar.querySelector('.lettering'),settings,actions],
+ [byId('pdf'),actions],
+ [byId('downloadButton'),actions]
+].map(([node,target,before=null])=>{
+ const home=document.createComment('原位')
+ node.before(home)
+ return {node,target,before,home}
+})
+function toggleSettings(show){
+ closeMenu()
+ settings.hidden=!show
+ gear.setAttribute('aria-expanded',String(show))
+}
+function setReadingOnly(on){
+ toggleSettings(false)
+ const restoreFocus=!on&&document.activeElement===restoreBar
+ readerBar.hidden=on
+ restoreBar.hidden=!on
+ if(restoreFocus)gear.focus({preventScroll:true})
+}
+function arrangeBar(){
+ setReadingOnly(false)
+ if(compactBar.matches&&!narrowBar.matches)turnButtons.before(pageNav)
+ else settings.prepend(pageNav)
+ for(const {node,target,before,home} of mobileMoves){
+   if(compactBar.matches)target.insertBefore(node,before)
+   else home.after(node)
+ }
+ syncMenus()
+}
+compactBar.addEventListener('change',arrangeBar)
+narrowBar.addEventListener('change',arrangeBar)
+arrangeBar()
+gear.onclick=()=>toggleSettings(settings.hidden)
+byId('hideBar').onclick=()=>{setReadingOnly(true);restoreBar.focus({preventScroll:true})}
+restoreBar.onclick=()=>setReadingOnly(false)
+document.addEventListener('keydown',e=>{
+ if(e.key!=='Escape'||opened)return
+ if(readerBar.hidden)setReadingOnly(false)
+ else if(!settings.hidden){toggleSettings(false);gear.focus()}
+},true)
+document.addEventListener('pointerdown',e=>{
+ if(!settings.hidden&&!settings.contains(e.target)&&!gear.contains(e.target)&&!choices.contains(e.target))toggleSettings(false)
+},true)
 window.addEventListener('resize',()=>closeMenu())
 syncConversion()
 

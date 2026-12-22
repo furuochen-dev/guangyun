@@ -1,4 +1,4 @@
-"""在项目根目录运行，需 fonttools、brotli。按正式字头、正文割注分别计字次。"""
+"""在项目根目录运行，需 fonttools，首个参数为原始字体目录。按正式字头、正文割注分别计字次。"""
 from pathlib import Path
 import sys,re
 from collections import Counter
@@ -52,8 +52,8 @@ def coverage(p):
             result.add(c)
         return result
 stack={}
-for key,name,pattern in [('song','文津宋體','WenJin*.ttf'),('twkai','全字庫正楷體','TW-Kai*.ttf'),('twsung','全字庫正宋體','TW-Sung*.ttf'),('jigmo','字雲','Jigmo*.ttf'),('hei','思源黑體 SC','SourceHan*.otf'),('plan','遍黑體','Plangothic*.ttf'),('kai','花園子集','Hana*.woff2')]:
-    paths=sorted(Path('字体').glob(pattern))
+for key,name,pattern in [('song','文津宋體','WenJin*.ttf'),('twkai','全字庫正楷體','TW-Kai*.ttf'),('twsung','全字庫正宋體','TW-Sung*.ttf'),('jigmo','字雲','Jigmo*.ttf'),('hei','思源黑體 SC','SourceHan*.otf'),('plan','遍黑體','Plangothic*.ttf')]:
+    paths=sorted(Path(sys.argv[1]).glob(pattern))
     assert paths
     stack[key]=(name,set.union(*(coverage(p) for p in paths)))
 rows=['字体\t字头缺种\t字头缺次\t字头覆盖率\t割注缺种\t割注缺次\t割注覆盖率\t'+'\t'.join(probes)]

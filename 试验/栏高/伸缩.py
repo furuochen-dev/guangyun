@@ -2,7 +2,6 @@
 from 统计 import D,body,ends,pages,H,starts
 from 构建 import TOKEN,lanes_for
 import math,statistics as st
-import json
 rows=[]
 for t,k in body:
     line=pages[t][k-1]
@@ -28,8 +27,6 @@ if __name__=='__main__':
             out.append('\t'.join([name,str(len(group)),str(b),'仅栏底占1' if c is None else str(c)]+[f'{x:.5f}' for x in stats(b,c,group)]))
     (D/'伸缩.tsv').write_text('\n'.join(out)+'\n')
     print('\n'.join(out[:16]))
-    if (D/'伸缩模板.html').exists():
-        (D/'伸缩试算.html').write_text((D/'伸缩模板.html').read_text().replace('/*DATA*/',json.dumps(rows,separators=(',',':'))))
 
 def fit(group):
     """最小化 log(栏高) 的方差。每轮对中心化的对数栏高做线性近似。"""

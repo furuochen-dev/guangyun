@@ -164,7 +164,7 @@ def active_grid(tracks, end, rows):
 # 补入的文字本身存于 .gy，校记仅定位标线，不占字格。
 SUPPLEMENTS = {}
 NOTICES = {}
-for record in (ROOT/'十二校/补文.tsv').read_text().splitlines()[1:]:
+for record in (ROOT/'补文.tsv').read_text().splitlines()[1:]:
     tag, col, fragment, note = record.split('\t')
     SUPPLEMENTS.setdefault((tag, int(col)), []).append(fragment)
     NOTICES[tag] = note
