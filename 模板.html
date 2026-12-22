@@ -115,7 +115,31 @@ const rhymes={rhymes}
 const narrow=matchMedia('(max-width:800px)')
 const main=document.querySelector('main')
 const typeface=byId('typeface')
+// 遍黑體 V2.9.5795 的兩冊在部分 256 字區段交錯，分開註冊以保留補字次序。
+// 區段來自 @free-fonts/plangothic@1.0.0/plangothic.css，僅在選黑體時登記。
+let planReady=false
+function registerPlanWeb(){
+ if(planReady)return
+ const root='https://cdn.jsdelivr.net/npm/@free-fonts/plangothic@1.0.0/fonts/'
+ const blocks=[
+   '0-5 1d-20 24 26 2e-2f 31 34-36 38-3e 40 42-9f bb e0-e5 e7 ef-f0 f9-fa 188 18b-18c 18e-191 1f0 1f4-1f5 200-2ee 2f8-2fa 317 31c 31e 329',
+   '0-c e-f 11 16-21 23-24 27 2b-2c 2e-35 4e-4f 51-54 56-59 5b-5f 62 65-67 6b-6c 70 72-73 75-77 79-7a 7c 7e-82 86 88-89 8b-91 94-9c 9e-9f a6-a9 ab-d7 e2 e8 ee f9-ff 101-103 105 107 109-112 114-117 119-11b 11d-11f 123-126 12f 134 161 16a 16d-191 1af-1b2 1bc 1cc-1cf 1d1-1d3 1d6 1d8-1db 1df-1e0 1e2 1e4-1e8 1ec 1ee 1f0-1fb 200-201 205-206 208-209 20b 215-216 21b 223 24d 25a 269 278 27f 28e 296 298 2a8-2a9 2b9 2c0 2c2-2c3 2ce 2d1 2d5 2f8-2f9 300-334 e00-e01 10c7-10c8'
+ ]
+ blocks.forEach((list,index)=>{
+   const part=index+1
+   for(const range of list.split(' ')){
+     const [first,last=first]=range.split('-').map(v=>parseInt(v,16))
+     for(let n=first;n<=last;n++){
+       const hex=n.toString(16)
+       const url=root+'PlangothicP'+part+'-400-'+hex.padStart(4,'0')+'00.woff2'
+       document.fonts.add(new FontFace('PlanWeb'+part,'url("'+url+'")',{unicodeRange:'U+'+hex+'??',display:'swap'}))
+     }
+   }
+ })
+ planReady=true
+}
 function applyTypeface(){
+ if(typeface.value==='hei')registerPlanWeb()
  main.dataset.font=typeface.value
  main.classList.toggle('legacy',typeface.value==='kai')
  main.classList.toggle('song',typeface.value==='song')

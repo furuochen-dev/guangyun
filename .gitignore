@@ -4,3 +4,20 @@ __pycache__/
 /底本/SBL015.pdf
 /书影/*.jpg
 /封面/*.jpg
+
+# 本地预览用字库，发布时由固定版本的直链加载
+/字体/Jigmo.ttf
+/字体/Jigmo2.ttf
+/字体/Jigmo3.ttf
+/字体/PlangothicP1-Regular.ttf
+/字体/PlangothicP2-Regular.ttf
+/字体/SourceHanSansSC-Regular.otf
+/字体/TW-Kai-Ext-B.ttf
+/字体/TW-Kai-Ext-G.ttf
+/字体/TW-Kai.ttf
+/字体/TW-Sung-Ext-B.ttf
+/字体/TW-Sung-Ext-G.ttf
+/字体/TW-Sung.ttf
+/字体/WenJinMinchoP0-Regular.ttf
+/字体/WenJinMinchoP2-Regular.ttf
+/字体/WenJinMinchoP3-Regular.ttf

@@ -82,17 +82,17 @@ article[aria-current] footer{color:#902f1d}
 .guides .active>.circle{background:#ae301f44}
 
 /* 思源黑體優先，缺字依次查遍黑體 P1、P2。 */
-@font-face{font-family:SourceHanSansSC;src:url("https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Regular.otf") format("opentype"),url("字体/SourceHanSansSC-Regular.otf") format("opentype");font-display:block}
+@font-face{font-family:SourceHanSansSC;src:url("字体/SourceHanSansSC-Regular.otf") format("opentype"),url("https://raw.githubusercontent.com/adobe-fonts/source-han-sans/a4f7cf94edfb9d7ffbdfc4841de276358bd7e0f2/OTF/SimplifiedChinese/SourceHanSansSC-Regular.otf") format("opentype");font-display:block}
 @font-face{font-family:PlangothicP1;src:url("字体/PlangothicP1-Regular.ttf") format("truetype");font-display:block}
 @font-face{font-family:PlangothicP2;src:url("字体/PlangothicP2-Regular.ttf") format("truetype");font-display:block}
-main:not(.legacy) .col{font-family:SourceHanSansSC,PlangothicP1,PlangothicP2,sans-serif;font-synthesis:none}
+main:not(.legacy) .col{font-family:SourceHanSansSC,PlangothicP1,PlangothicP2,PlanWeb1,PlanWeb2,sans-serif;font-synthesis:none}
 main:not(.legacy) .encoded-trace>svg{display:none}
 main:not(.legacy) .encoded-trace>span{opacity:1!important}
 
 /* 文津宋體按原版分冊依次取字。 */
-@font-face{font-family:WenJinP0;src:url("https://raw.githubusercontent.com/takushun-wu/WenJinMincho/51aaadf925717c89069e7f3b4f0a69ca9e80e5a6/ttf/WenJinMinchoP0-Regular.ttf") format("truetype"),url("字体/WenJinMinchoP0-Regular.ttf") format("truetype");font-display:block}
-@font-face{font-family:WenJinP2;src:url("https://raw.githubusercontent.com/takushun-wu/WenJinMincho/51aaadf925717c89069e7f3b4f0a69ca9e80e5a6/ttf/WenJinMinchoP2-Regular.ttf") format("truetype"),url("字体/WenJinMinchoP2-Regular.ttf") format("truetype");font-display:block}
-@font-face{font-family:WenJinP3;src:url("https://raw.githubusercontent.com/takushun-wu/WenJinMincho/51aaadf925717c89069e7f3b4f0a69ca9e80e5a6/ttf/WenJinMinchoP3-Regular.ttf") format("truetype"),url("字体/WenJinMinchoP3-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:WenJinP0;src:url("字体/WenJinMinchoP0-Regular.ttf") format("truetype"),url("https://raw.githubusercontent.com/takushun-wu/WenJinMincho/51aaadf925717c89069e7f3b4f0a69ca9e80e5a6/ttf/WenJinMinchoP0-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:WenJinP2;src:url("字体/WenJinMinchoP2-Regular.ttf") format("truetype"),url("https://raw.githubusercontent.com/takushun-wu/WenJinMincho/51aaadf925717c89069e7f3b4f0a69ca9e80e5a6/ttf/WenJinMinchoP2-Regular.ttf") format("truetype");font-display:block}
+@font-face{font-family:WenJinP3;src:url("字体/WenJinMinchoP3-Regular.ttf") format("truetype"),url("https://raw.githubusercontent.com/takushun-wu/WenJinMincho/51aaadf925717c89069e7f3b4f0a69ca9e80e5a6/ttf/WenJinMinchoP3-Regular.ttf") format("truetype");font-display:block}
 main.song .col{font-family:WenJinP0,WenJinP2,WenJinP3,serif}
 
 /* 长卷按阅读顺序向左延伸，半叶只在视口附近装入。 */
@@ -321,17 +321,17 @@ main .col b[data-head]:hover{background-color:#efc15e66}
 #typefaceButton{width:auto;min-width:5.55em;white-space:nowrap}
 
 /* 新增排印字体按需加载，各自未收的码位用文津补齐。 */
-@font-face{font-family:gytwkai0;src:url("字体/TW-Kai.ttf") format("truetype");font-display:swap}
-@font-face{font-family:gytwkai1;src:url("字体/TW-Kai-Ext-G.ttf") format("truetype");font-display:swap}
-@font-face{font-family:gytwkai2;src:url("字体/TW-Kai-Ext-B.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gytwkai0;src:url("字体/TW-Kai.ttf") format("truetype"),url("https://raw.githubusercontent.com/rypervenche/cns11643-fonts/a29478682c0912008429265b535b5d7665fc0fef/TW-Kai.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gytwkai1;src:url("字体/TW-Kai-Ext-G.ttf") format("truetype"),url("https://raw.githubusercontent.com/rypervenche/cns11643-fonts/a29478682c0912008429265b535b5d7665fc0fef/TW-Kai-Ext-G.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gytwkai2;src:url("字体/TW-Kai-Ext-B.ttf") format("truetype"),url("https://raw.githubusercontent.com/rypervenche/cns11643-fonts/a29478682c0912008429265b535b5d7665fc0fef/TW-Kai-Ext-B.ttf") format("truetype");font-display:swap}
 main[data-font="twkai"] .col{font-family:gytwkai0,gytwkai1,gytwkai2,WenJinP0,WenJinP2,WenJinP3,serif}
-@font-face{font-family:gytwsung0;src:url("字体/TW-Sung.ttf") format("truetype");font-display:swap}
-@font-face{font-family:gytwsung1;src:url("字体/TW-Sung-Ext-B.ttf") format("truetype");font-display:swap}
-@font-face{font-family:gytwsung2;src:url("字体/TW-Sung-Ext-G.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gytwsung0;src:url("字体/TW-Sung.ttf") format("truetype"),url("https://raw.githubusercontent.com/rypervenche/cns11643-fonts/a29478682c0912008429265b535b5d7665fc0fef/TW-Sung.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gytwsung1;src:url("字体/TW-Sung-Ext-B.ttf") format("truetype"),url("https://raw.githubusercontent.com/rypervenche/cns11643-fonts/a29478682c0912008429265b535b5d7665fc0fef/TW-Sung-Ext-B.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gytwsung2;src:url("字体/TW-Sung-Ext-G.ttf") format("truetype"),url("https://raw.githubusercontent.com/rypervenche/cns11643-fonts/a29478682c0912008429265b535b5d7665fc0fef/TW-Sung-Ext-G.ttf") format("truetype");font-display:swap}
 main[data-font="twsung"] .col{font-family:gytwsung0,gytwsung1,gytwsung2,WenJinP0,WenJinP2,WenJinP3,serif}
-@font-face{font-family:gyjigmo0;src:url("https://raw.githubusercontent.com/chaos-kanbun/kanbun-editor-kori/c48eccfe62c438d44ccc73f685151454f89512d3/fonts/Jigmo.ttf") format("truetype"),url("字体/Jigmo.ttf") format("truetype");font-display:swap}
-@font-face{font-family:gyjigmo1;src:url("https://raw.githubusercontent.com/chaos-kanbun/kanbun-editor-kori/c48eccfe62c438d44ccc73f685151454f89512d3/fonts/Jigmo2.ttf") format("truetype"),url("字体/Jigmo2.ttf") format("truetype");font-display:swap}
-@font-face{font-family:gyjigmo2;src:url("https://raw.githubusercontent.com/chaos-kanbun/kanbun-editor-kori/c48eccfe62c438d44ccc73f685151454f89512d3/fonts/Jigmo3.ttf") format("truetype"),url("字体/Jigmo3.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gyjigmo0;src:url("字体/Jigmo.ttf") format("truetype"),url("https://raw.githubusercontent.com/chaos-kanbun/kanbun-editor-kori/c48eccfe62c438d44ccc73f685151454f89512d3/fonts/Jigmo.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gyjigmo1;src:url("字体/Jigmo2.ttf") format("truetype"),url("https://raw.githubusercontent.com/chaos-kanbun/kanbun-editor-kori/c48eccfe62c438d44ccc73f685151454f89512d3/fonts/Jigmo2.ttf") format("truetype");font-display:swap}
+@font-face{font-family:gyjigmo2;src:url("字体/Jigmo3.ttf") format("truetype"),url("https://raw.githubusercontent.com/chaos-kanbun/kanbun-editor-kori/c48eccfe62c438d44ccc73f685151454f89512d3/fonts/Jigmo3.ttf") format("truetype");font-display:swap}
 main[data-font="jigmo"] .col{font-family:gyjigmo0,gyjigmo1,gyjigmo2,WenJinP0,WenJinP2,WenJinP3,serif}
 
 /* 纪年浮签只在悬停、轻触或键盘聚焦时显示。 */
