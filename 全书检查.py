@@ -38,8 +38,8 @@ for v,n,t in index:
     if n=='一東':n='東'
     assert any(plain(l).startswith(n.replace('魂','䰟')) for l in texts[t]),(v,n,t)
 # 邻栏证据来自底本，先逐栏核对本轮补文，再还原十一校的书影读法。
-from 校次 import changes,restore
-for t,k in changes(12).keys() | changes(13).keys():
+from 校次 import LATEST,changes,restore
+for t,k in set().union(*(changes(n) for n in range(12,LATEST+1))):
     texts[t][k-1]=restore(t,k,texts[t][k-1],11)
 neighbor_dir=Path('校验/邻栏')
 neighbor_reviews=set()

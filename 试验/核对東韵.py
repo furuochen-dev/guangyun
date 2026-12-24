@@ -6,7 +6,7 @@ from 构建 import unpoint, ROOT, glyphs, layout
 OUT=Path(__file__).parent/"東韵"
 def reconstruct():
     # 仅依赖基础文本、差异和栏界，不读取分叶录文。
-    patches=json.loads((OUT/'東-初校差异.json').read_text(encoding='utf8'))
+    patches=json.loads((OUT/'東-录文差异.json').read_text(encoding='utf8'))
     with (OUT/'東-栏界.tsv').open(encoding='utf8') as f:
         bounds=list(csv.reader(f,delimiter='\t'))[1:]
     with (OUT/'東.tsv').open(encoding='utf8') as f:

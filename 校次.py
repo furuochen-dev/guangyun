@@ -3,9 +3,12 @@ from 录文格式 import read_gy
 from pathlib import Path
 from functools import lru_cache
 ROOT=Path(__file__).resolve().parent
+EDITIONS = '〇 一 二 三 四 五 六 七 八 九 十 十一 十二 十三 十四'.split()
+LATEST = len(EDITIONS)-1
+
 @lru_cache(None)
 def changes(n):
-    p=ROOT/'校验'/(('十三' if n==13 else '十二' if n==12 else '十一' if n==11 else '〇一二三四五六七八九十'[n])+'校.tsv')
+    p=ROOT/'校验'/(EDITIONS[n]+'校.tsv')
     result={}
     for row in p.read_text().splitlines()[1:]:
         t,k,o,v,note=row.split('\t')
@@ -18,7 +21,7 @@ def restore(t,k,line,edition):
     from 构建 import unpoint
     line=unpoint(line)
     key=t,int(k)
-    for n in range(13,edition,-1):
+    for n in range(LATEST,edition,-1):
         if key in changes(n):
             old,new=changes(n)[key]
             assert line==new,(n,key,line,new)

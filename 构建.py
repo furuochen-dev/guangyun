@@ -2,6 +2,7 @@
 from pathlib import Path
 from html import escape
 from 录文格式 import read_book
+from 校次 import EDITIONS, LATEST
 import re
 
 ROOT = Path(__file__).resolve().parent
@@ -330,7 +331,7 @@ def page(path, body=None, index=None, prefixes=None, leaf=None):
             raise ValueError(f'{path} 第 {n} 欄 {error}') from error
     html = ''.join(col for _, col in cols)
     # 校次指全书稿本版本，各轮按专题核查。
-    status = '十三校稿'
+    status = EDITIONS[LATEST] + '校稿'
     if path.stem in NOTICES:
         status += ' · ' + NOTICES[path.stem]
     section = f'<section><div class="leaf" style="--rows:{page_rows}{leaf_head_size(cols)}">{html}</div></section>'
